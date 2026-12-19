@@ -51,18 +51,22 @@ Redmine REST API の Stable なリソースに対応しています：
 
 ## Claude での利用
 
-Claude でこのサーバーを利用する場合、以下のような設定を行います：
+まず、このリポジトリを clone してビルドします（[ビルド](#ビルド)を参照）。
+
+```bash
+git clone https://github.com/stoneream/mcp-server-redmine.git
+cd mcp-server-redmine
+pnpm install
+pnpm build
+```
+
+次に、ビルドしたファイルを `node` で起動するよう Claude を設定します。
 
 ```json
 {
   "mcp-server-redmine": {
-    "command": "npx",
-    "args": [
-      "-y",
-      "--prefix",
-      "/path/to/mcp-server-redmine",
-      "mcp-server-redmine"
-    ],
+    "command": "node",
+    "args": ["/path/to/mcp-server-redmine/dist/index.js"],
     "env": {
       "REDMINE_HOST": "https://your-redmine.example.com",
       "REDMINE_API_KEY": "your-api-key-here"
@@ -73,14 +77,14 @@ Claude でこのサーバーを利用する場合、以下のような設定を�
 
 ### 設定項目の説明
 
-- `command`: npm パッケージを実行するためのコマンド
-- `args`:
-  - `-y`: プロンプトに自動で「yes」と応答
-  - `--prefix`: インストール先のディレクトリを指定
-  - 最後の引数はパッケージ名を指定
+- `command`: `node`（Node.js 22 以降）
+- `args`: clone したリポジトリ内の `dist/index.js` の絶対パス
 - `env`: 環境変数の設定
   - `REDMINE_HOST`: Redmine サーバーの URL
   - `REDMINE_API_KEY`: Redmine で取得した API キー
+
+> [!WARNING]
+> `npx mcp-server-redmine` でこのサーバーを起動しないでください。このリポジトリは npm に公開していません。npm レジストリ上のスコープなしの `mcp-server-redmine` は無関係のパッケージです。`npx` がローカルで名前を解決できない場合（`--prefix` のパスの誤りなど）、そのパッケージを取得し、`REDMINE_API_KEY` を環境変数に持たせたまま実行します。
 
 ## セットアップ
 
