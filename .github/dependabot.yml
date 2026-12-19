@@ -1,0 +1,34 @@
+# Dependabot version updates
+# https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+version: 2
+updates:
+  # package.json / pnpm-lock.yaml
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Tokyo"
+    groups:
+      # Batch minor and patch updates of dev tooling into a single PR
+      dev-dependencies:
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      # Keep @types/node on the minimum supported Node.js line (engines.node)
+      - dependency-name: "@types/node"
+        update-types:
+          - "version-update:semver-major"
+
+  # Node.js base image in Dockerfile (tag and digest).
+  # When it is updated, also update node in mise.toml.
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Tokyo"

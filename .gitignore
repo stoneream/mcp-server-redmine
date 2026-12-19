@@ -127,3 +127,7 @@ out
 
 # Build output
 dist/
+
+# mise local overrides
+mise.local.toml
+.mise.local.toml

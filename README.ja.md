@@ -102,7 +102,7 @@ Claude でこのサーバーを利用する場合、以下のような設定を�
 
 ```bash
 # テストの実行
-npm test
+pnpm test
 ```
 
 データの安全性のため、GET 操作のみをテスト対象としています。
@@ -113,13 +113,13 @@ npm test
 
 ```bash
 # ビルド
-npm run build
+pnpm build
 
 # 実行権限の付与（重要）
 chmod +x dist/index.js
 
 # インスペクタの起動
-npx @modelcontextprotocol/inspector dist/index.js
+pnpm dlx @modelcontextprotocol/inspector dist/index.js
 ```
 
 ## 権限について
@@ -139,8 +139,13 @@ npx @modelcontextprotocol/inspector dist/index.js
 
 ### 必要な環境
 
-- Node.js 18 以上
-- npm 9 以上
+- [mise](https://mise.jdx.dev/)
+
+Node.js と pnpm のバージョンは `mise.toml` で固定しています。次のコマンドでインストールできます。
+
+```bash
+mise install
+```
 
 ### 使用ライブラリ
 
@@ -173,20 +178,24 @@ npx @modelcontextprotocol/inspector dist/index.js
 │   └── adr/             # アーキテクチャ決定記録
 ├── package.json         # プロジェクト設定
 ├── tsconfig.json        # TypeScript設定
+├── tsconfig.build.json  # ビルド用設定（__tests__を除外）
 └── README.ja.md         # ドキュメント
 ```
 
 ### ビルド
 
 ```bash
-# インストール
-npm install
+# Node.js と pnpm のインストール
+mise install
+
+# 依存パッケージのインストール
+pnpm install
 
 # ビルド
-npm run build
+pnpm build
 
 # 開発サーバーの起動
-npm run dev
+pnpm dev
 ```
 
 ### アーキテクチャ決定記録
