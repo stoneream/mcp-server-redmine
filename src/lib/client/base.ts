@@ -59,10 +59,21 @@ export class BaseClient {
         ...defaultOptions.headers,
         ...options?.headers,
       },
+      // リダイレクトには追従しない。fetch は別オリジンへのリダイレクトでも
+      // Authorization 以外のヘッダを引き継ぐため、追従すると X-Redmine-API-Key が
+      // REDMINE_HOST 以外のサーバーへ送られる。呼び出し側の options で上書きさせない。
+      redirect: "manual",
     };
 
     try {
       const response = await fetch(url.toString(), requestOptions);
+
+      // リダイレクト応答はエラーとして扱う（Redmine API は通常リダイレクトを返さない）
+      if (response.status >= 300 && response.status < 400) {
+        throw new RedmineApiError(response.status, "Redirect not followed", [
+          "The Redmine server responded with a redirect, which is not followed so that the API key is not sent to another server. Check that REDMINE_HOST points directly to the Redmine API endpoint (including the scheme, e.g. https://).",
+        ]);
+      }
 
       // エラーレスポンスの場合の処理
       if (!response.ok) {

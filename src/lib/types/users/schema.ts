@@ -17,7 +17,8 @@ export const RedmineUserSchema = z.object({
   status: z.number().optional(),
   last_login_on: z.string().nullable().optional(),
   login: z.string().optional(),
-  api_key: z.string().optional(),
+  // api_key は意図的に定義しない。Redmine は管理者や本人に対して api_key を返すが、
+  // z.object は未定義のキーを取り除くため、ここで破棄されツールの出力（LLM の文脈）へ渡らない。
   avatar_url: z.string().optional(),
   updated_on: z.string().optional(),
   admin: z.boolean().optional(),

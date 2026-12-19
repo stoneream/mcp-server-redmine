@@ -11,7 +11,6 @@ export interface RedmineUser {
   mail?: string;
   last_login_on?: string | null;
   passwd_changed_on?: string;
-  api_key?: string;
   status?: number;
   avatar_url?: string;
   updated_on?: string;
