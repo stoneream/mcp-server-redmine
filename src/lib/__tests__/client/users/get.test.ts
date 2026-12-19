@@ -8,6 +8,14 @@ import { RedmineApiError } from "../../../client/base.js";
 import { UserListParams } from "../../../types/index.js";
 import { parseUrl } from "../../helpers/url.js";
 
+// Redmine が返す api_key はクライアント層で破棄される（LLM の文脈へ渡さない）
+function withoutApiKey<T extends { api_key?: string }>(
+  user: T,
+): Omit<T, "api_key"> {
+  const { api_key: _, ...rest } = user;
+  return rest;
+}
+
 describe("Users API (GET)", () => {
   let client: UsersClient;
   let mockFetch: Mock;
@@ -40,7 +48,11 @@ describe("Users API (GET)", () => {
           }),
         }),
       );
-      expect(result).toEqual(fixtures.userListResponse);
+      expect(result).toEqual({
+        ...fixtures.userListResponse,
+        users: fixtures.userListResponse.users.map(withoutApiKey),
+      });
+      expect(JSON.stringify(result)).not.toContain("api_key");
     });
 
     it("fetches users list with parameters", async () => {
@@ -108,7 +120,9 @@ describe("Users API (GET)", () => {
           }),
         }),
       );
-      expect(result).toEqual(fixtures.singleUserResponse);
+      expect(result).toEqual({
+        user: withoutApiKey(fixtures.singleUserResponse.user),
+      });
     });
 
     it("fetches current user successfully", async () => {
@@ -132,7 +146,9 @@ describe("Users API (GET)", () => {
           }),
         }),
       );
-      expect(result).toEqual(fixtures.singleUserResponse);
+      expect(result).toEqual({
+        user: withoutApiKey(fixtures.singleUserResponse.user),
+      });
     });
 
     describe("including associated data", () => {
@@ -232,7 +248,9 @@ describe("Users API (GET)", () => {
           }),
         }),
       );
-      expect(result).toEqual(fixtures.singleUserResponse);
+      expect(result).toEqual({
+        user: withoutApiKey(fixtures.singleUserResponse.user),
+      });
     });
 
     it("fetches current user with includes", async () => {

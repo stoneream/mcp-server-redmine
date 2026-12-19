@@ -61,7 +61,7 @@ function formatRoles(roles?: { id: number; name: string }[]): string {
  * - For non-admin viewing non-admin: firstname, lastname, mail, created_on
  * - For non-admin viewing admin: firstname, lastname, created_on, last_login_on
  * - For admin: all fields
- * - For self: login, api_key added
+ * - For self: login added (api_key is never included; see RedmineUserSchema)
  */
 export function formatUser(user: RedmineUser): string {
   const fields = new Map<string, string>();
@@ -75,7 +75,6 @@ export function formatUser(user: RedmineUser): string {
   // Additional fields based on access level
   if (user.login) fields.set("login", user.login);
   if (user.mail) fields.set("mail", user.mail);
-  if (user.api_key) fields.set("api_key", user.api_key);
   if (user.status !== undefined)
     fields.set("status", formatStatus(user.status));
   if (user.last_login_on) fields.set("last_login_on", user.last_login_on);

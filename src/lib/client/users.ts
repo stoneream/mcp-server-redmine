@@ -49,7 +49,6 @@ export class UsersClient extends BaseClient {
         ...(parsed.login && { login: parsed.login }),
         ...(parsed.mail && { mail: parsed.mail }),
         ...(parsed.last_login_on && { last_login_on: parsed.last_login_on }),
-        ...(parsed.api_key && { api_key: parsed.api_key }),
         ...(parsed.updated_on && { updated_on: parsed.updated_on }),
         ...(parsed.admin && { admin: parsed.admin }),
         ...(parsed.passwd_changed_on && {
@@ -114,7 +113,6 @@ export class UsersClient extends BaseClient {
       ...(parsed.login && { login: parsed.login }),
       ...(parsed.mail && { mail: parsed.mail }),
       ...(parsed.last_login_on && { last_login_on: parsed.last_login_on }),
-      ...(parsed.api_key && { api_key: parsed.api_key }),
       ...(parsed.updated_on && { updated_on: parsed.updated_on }),
       ...(parsed.admin && { admin: parsed.admin }),
       ...(parsed.passwd_changed_on && {
@@ -171,7 +169,6 @@ export class UsersClient extends BaseClient {
       ...(parsed.login && { login: parsed.login }),
       ...(parsed.mail && { mail: parsed.mail }),
       ...(parsed.last_login_on && { last_login_on: parsed.last_login_on }),
-      ...(parsed.api_key && { api_key: parsed.api_key }),
       ...(parsed.updated_on && { updated_on: parsed.updated_on }),
       ...(parsed.admin && { admin: parsed.admin }),
       ...(parsed.passwd_changed_on && {
@@ -224,7 +221,6 @@ export class UsersClient extends BaseClient {
       ...(parsed.login && { login: parsed.login }),
       ...(parsed.mail && { mail: parsed.mail }),
       ...(parsed.last_login_on && { last_login_on: parsed.last_login_on }),
-      ...(parsed.api_key && { api_key: parsed.api_key }),
       ...(parsed.updated_on && { updated_on: parsed.updated_on }),
       ...(parsed.admin && { admin: parsed.admin }),
       ...(parsed.passwd_changed_on && {
