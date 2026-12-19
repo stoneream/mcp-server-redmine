@@ -78,7 +78,7 @@ export class BaseClient {
               responseText,
             ) as RedmineErrorResponse; // ★ 変更点: response.json()ではなくresponseTextをパース
             errorMessages = errorResponse.errors || ["Unknown error"];
-          } catch (e) {
+          } catch {
             // JSONパースに失敗した場合、テキストをそのままエラーメッセージとする
             errorMessages = [
               `Failed to parse error response as JSON: ${responseText || "Empty response"}`,

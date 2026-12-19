@@ -238,7 +238,6 @@ export function createUserHandlers(context: HandlerContext) {
     ): Promise<ToolResponse> => {
       try {
         const id = asNumber(args.id);
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const { id: _, ...updateData } = args; // Mark id as unused
 
         await client.users.updateUser(id, updateData as RedmineUserUpdate);

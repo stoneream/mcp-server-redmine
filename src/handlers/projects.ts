@@ -220,7 +220,6 @@ export function createProjectsHandlers(
           );
         }
         const id = asNumberOrSpecial(args.id);
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const { id: _, ...updateData } = args;
         // Ensure at least one updatable field is present besides id
         if (Object.keys(updateData).length === 0) {

@@ -4,6 +4,10 @@ import { createProjectsHandlers } from "../../projects.js";
 import { HandlerContext } from "../../types.js";
 import { RedmineIssue } from "../../../lib/types/issues/types.js";
 
+type IssuesClient = HandlerContext["client"]["issues"];
+type GetIssuesMock = Mock<IssuesClient["getIssues"]>;
+type GetIssueMock = Mock<IssuesClient["getIssue"]>;
+
 describe("list_project_statuses", () => {
   let projectsHandlers: ReturnType<typeof createProjectsHandlers>;
   let mockHandlerContext: HandlerContext;
@@ -27,8 +31,8 @@ describe("list_project_statuses", () => {
 
     // Mock RedmineClient instance and its nested client methods
     const mockIssuesClient = {
-      getIssues: jest.fn() as Mock<any>,
-      getIssue: jest.fn() as Mock<any>,
+      getIssues: jest.fn<IssuesClient["getIssues"]>(),
+      getIssue: jest.fn<IssuesClient["getIssue"]>(),
     };
 
     const mockClientInstance = {
@@ -39,7 +43,7 @@ describe("list_project_statuses", () => {
     };
 
     mockHandlerContext = {
-      client: mockClientInstance as any,
+      client: mockClientInstance as unknown as HandlerContext["client"],
       config: {
         redmine: { apiKey: "test-key", host: "http://localhost" },
         server: { name: "test", version: "1.0.0" },
@@ -72,7 +76,7 @@ describe("list_project_statuses", () => {
     } as RedmineIssue;
 
     (
-      mockHandlerContext.client.issues.getIssues as Mock<any>
+      mockHandlerContext.client.issues.getIssues as GetIssuesMock
     ).mockResolvedValueOnce({
       issues: [mockRepresentativeIssue],
       total_count: 1,
@@ -80,7 +84,7 @@ describe("list_project_statuses", () => {
       limit: 1,
     });
     (
-      mockHandlerContext.client.issues.getIssue as Mock<any>
+      mockHandlerContext.client.issues.getIssue as GetIssueMock
     ).mockResolvedValueOnce({
       issue: mockDetailedIssue,
     });
@@ -115,7 +119,7 @@ describe("list_project_statuses", () => {
   it("should return a message if no issues are found for the project and tracker", async () => {
     const mockArgs = { project_id: 1, tracker_id: 3 };
     (
-      mockHandlerContext.client.issues.getIssues as Mock<any>
+      mockHandlerContext.client.issues.getIssues as GetIssuesMock
     ).mockResolvedValueOnce({
       issues: [],
       total_count: 0,
@@ -152,7 +156,7 @@ describe("list_project_statuses", () => {
     } as RedmineIssue;
 
     (
-      mockHandlerContext.client.issues.getIssues as Mock<any>
+      mockHandlerContext.client.issues.getIssues as GetIssuesMock
     ).mockResolvedValueOnce({
       issues: [mockRepresentativeIssue],
       total_count: 1,
@@ -160,7 +164,7 @@ describe("list_project_statuses", () => {
       limit: 1,
     });
     (
-      mockHandlerContext.client.issues.getIssue as Mock<any>
+      mockHandlerContext.client.issues.getIssue as GetIssueMock
     ).mockResolvedValueOnce({
       issue: mockDetailedIssue,
     });
@@ -186,7 +190,7 @@ describe("list_project_statuses", () => {
     } as RedmineIssue;
 
     (
-      mockHandlerContext.client.issues.getIssues as Mock<any>
+      mockHandlerContext.client.issues.getIssues as GetIssuesMock
     ).mockResolvedValueOnce({
       issues: [mockRepresentativeIssue],
       total_count: 1,
@@ -194,7 +198,7 @@ describe("list_project_statuses", () => {
       limit: 1,
     });
     (
-      mockHandlerContext.client.issues.getIssue as Mock<any>
+      mockHandlerContext.client.issues.getIssue as GetIssueMock
     ).mockResolvedValueOnce({
       issue: mockDetailedIssue,
     });
@@ -253,7 +257,7 @@ describe("list_project_statuses", () => {
     const mockArgs = { project_id: 1, tracker_id: 2 };
     const apiError = new Error("Redmine API getIssues failed");
     (
-      mockHandlerContext.client.issues.getIssues as Mock<any>
+      mockHandlerContext.client.issues.getIssues as GetIssuesMock
     ).mockRejectedValueOnce(apiError);
 
     const result = await projectsHandlers.list_project_statuses(mockArgs);
@@ -270,7 +274,7 @@ describe("list_project_statuses", () => {
     const apiError = new Error("Redmine API getIssue failed");
 
     (
-      mockHandlerContext.client.issues.getIssues as Mock<any>
+      mockHandlerContext.client.issues.getIssues as GetIssuesMock
     ).mockResolvedValueOnce({
       issues: [mockRepresentativeIssue],
       total_count: 1,
@@ -278,7 +282,7 @@ describe("list_project_statuses", () => {
       limit: 1,
     });
     (
-      mockHandlerContext.client.issues.getIssue as Mock<any>
+      mockHandlerContext.client.issues.getIssue as GetIssueMock
     ).mockRejectedValueOnce(apiError);
 
     const result = await projectsHandlers.list_project_statuses(mockArgs);

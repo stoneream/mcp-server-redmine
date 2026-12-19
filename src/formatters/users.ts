@@ -42,7 +42,7 @@ function formatRoles(roles?: { id: number; name: string }[]): string {
   if (!roles?.length) return "";
 
   return `
-      <roles type=\"array\">
+      <roles type="array">
         ${roles
           .map(
             (role) => `
@@ -93,7 +93,7 @@ export function formatUser(user: RedmineUser): string {
 
   // Add custom fields if present
   if (user.custom_fields?.length) {
-    xml += '  <custom_fields type=\"array\">\n';
+    xml += '  <custom_fields type="array">\n';
     for (const field of user.custom_fields) {
       xml += "    <field>\n";
       xml += `      <id>${field.id}</id>\n`;
@@ -106,7 +106,7 @@ export function formatUser(user: RedmineUser): string {
 
   // Add memberships if present
   if (user.memberships?.length) {
-    xml += '  <memberships type=\"array\">\n';
+    xml += '  <memberships type="array">\n';
     for (const membership of user.memberships) {
       xml += "    <membership>\n";
       if (membership.id) {
@@ -124,7 +124,7 @@ export function formatUser(user: RedmineUser): string {
 
   // Add groups if present
   if (user.groups?.length) {
-    xml += '  <groups type=\"array\">\n';
+    xml += '  <groups type="array">\n';
     for (const group of user.groups) {
       xml += "    <group>\n";
       xml += `      <id>${group.id}</id>\n`;
