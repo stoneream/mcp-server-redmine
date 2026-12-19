@@ -3,7 +3,7 @@ import {
   TextContent,
   ImageContent,
   EmbeddedResource,
-  TextResourceContents
+  TextResourceContents,
   // BlobResourceContents // Removed as it's unused
 } from "@modelcontextprotocol/sdk/types.js";
 
@@ -12,41 +12,44 @@ import {
  */
 export function assertMcpToolResponse(response: unknown): void {
   // 全体構造の検証
-  expect(response).toHaveProperty('content');
-  expect(response).toHaveProperty('isError');
-  
+  expect(response).toHaveProperty("content");
+  expect(response).toHaveProperty("isError");
+
   const typedResponse = response as CallToolResult;
-  
+
   // content配列の検証
   expect(Array.isArray(typedResponse.content)).toBe(true);
   expect(typedResponse.content.length).toBeGreaterThan(0);
-  
+
   // 各contentアイテムの検証
-  typedResponse.content.forEach(item => {
-    expect(item).toHaveProperty('type');
-    
+  typedResponse.content.forEach((item) => {
+    expect(item).toHaveProperty("type");
+
     switch (item.type) {
-      case 'text':
-        expect(item).toHaveProperty('text');
-        expect(typeof (item as TextContent).text).toBe('string');
+      case "text":
+        expect(item).toHaveProperty("text");
+        expect(typeof (item as TextContent).text).toBe("string");
         expect((item as TextContent).text.length).toBeGreaterThan(0);
         break;
-        
-      case 'image':
-        expect(item).toHaveProperty('data');
-        expect(item).toHaveProperty('mimeType');
-        expect(typeof (item as ImageContent).data).toBe('string');
-        expect(typeof (item as ImageContent).mimeType).toBe('string');
+
+      case "image":
+        expect(item).toHaveProperty("data");
+        expect(item).toHaveProperty("mimeType");
+        expect(typeof (item as ImageContent).data).toBe("string");
+        expect(typeof (item as ImageContent).mimeType).toBe("string");
         break;
-        
-      case 'resource': { // Added block scope for lexical declaration
-        expect(item).toHaveProperty('resource');
+
+      case "resource": {
+        // Added block scope for lexical declaration
+        expect(item).toHaveProperty("resource");
         const resourceItem = item as EmbeddedResource; // Lexical declaration
-        expect(resourceItem.resource).toHaveProperty('uri');
-        if ('text' in resourceItem.resource) {
-          expect(typeof resourceItem.resource.text).toBe('string');
+        expect(resourceItem.resource).toHaveProperty("uri");
+        if ("text" in resourceItem.resource) {
+          expect(typeof resourceItem.resource.text).toBe("string");
         } else {
-          expect(typeof (resourceItem.resource as { blob: string }).blob).toBe('string'); // Added type assertion for blob
+          expect(typeof (resourceItem.resource as { blob: string }).blob).toBe(
+            "string",
+          ); // Added type assertion for blob
         }
         break;
       }
@@ -66,28 +69,29 @@ export type MakeContentItem = {
 function createTextContent(content: string): TextContent {
   return {
     type: "text",
-    text: content
+    text: content,
   };
 }
 
 function createImageContent(content: string): ImageContent {
   return {
     type: "image",
-    data: Buffer.from(content).toString('base64'),
-    mimeType: "image/png"
+    data: Buffer.from(content).toString("base64"),
+    mimeType: "image/png",
   };
 }
 
 function createResourceContent(content: string): EmbeddedResource {
-  const resource: TextResourceContents = { // Explicitly type resource
+  const resource: TextResourceContents = {
+    // Explicitly type resource
     uri: content, // Assuming content is URI for resource for this helper
     mimeType: "text/plain",
-    text: content
+    text: content,
   };
 
   return {
     type: "resource",
-    resource
+    resource,
   };
 }
 
@@ -96,8 +100,8 @@ function createResourceContent(content: string): EmbeddedResource {
  */
 export function createMcpToolResponseFixture<T extends keyof MakeContentItem>(
   content: string,
-  type: T = 'text' as T,
-  isError = false
+  type: T = "text" as T,
+  isError = false,
 ): CallToolResult {
   let contentItem: MakeContentItem[T];
 
@@ -117,6 +121,6 @@ export function createMcpToolResponseFixture<T extends keyof MakeContentItem>(
 
   return {
     content: [contentItem],
-    isError
+    isError,
   };
 }

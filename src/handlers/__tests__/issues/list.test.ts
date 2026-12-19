@@ -1,10 +1,10 @@
-import { jest, expect, describe, it, beforeEach } from '@jest/globals';
-import type { Mock } from 'jest-mock';
+import { jest, expect, describe, it, beforeEach } from "@jest/globals";
+import type { Mock } from "jest-mock";
 import { RedmineClient } from "../../../lib/client/index.js";
-import { 
-  mockResponse, 
+import {
+  mockResponse,
   mockErrorResponse,
-  mockNetworkError
+  mockNetworkError,
 } from "../../../lib/__tests__/helpers/mocks.js";
 import * as fixtures from "../../../lib/__tests__/helpers/fixtures.js";
 import { parseUrl } from "../../../lib/__tests__/helpers/url.js";
@@ -13,7 +13,7 @@ import { assertMcpToolResponse } from "../../../lib/__tests__/helpers/mcp.js";
 import config from "../../../lib/config.js";
 import type { IssueListParams } from "../../../lib/types/issues/types.js";
 
-describe('list_issues', () => {
+describe("list_issues", () => {
   let client: RedmineClient;
   let mockFetch: Mock;
   let handlers: ReturnType<typeof createIssuesHandlers>;
@@ -22,8 +22,8 @@ describe('list_issues', () => {
     client = new RedmineClient();
     mockFetch = jest.spyOn(global, "fetch") as Mock;
     mockFetch.mockReset();
-    handlers = createIssuesHandlers({ 
-      client, 
+    handlers = createIssuesHandlers({
+      client,
       config,
       logger: {
         info: jest.fn(),
@@ -34,11 +34,11 @@ describe('list_issues', () => {
     });
   });
 
-  describe('MCP Response Format', () => {
-    it('returns valid MCP response for successful fetch', async () => {
+  describe("MCP Response Format", () => {
+    it("returns valid MCP response for successful fetch", async () => {
       // Arrange
-      mockFetch.mockImplementationOnce(() => 
-        mockResponse(fixtures.issueListResponse)
+      mockFetch.mockImplementationOnce(() =>
+        mockResponse(fixtures.issueListResponse),
       );
 
       // Act
@@ -49,14 +49,14 @@ describe('list_issues', () => {
       expect(response.isError).toBe(false);
       expect(response.content[0]).toEqual({
         type: "text",
-        text: expect.stringContaining("<?xml")
+        text: expect.stringContaining("<?xml"),
       });
     });
 
-    it('validates XML structure in response', async () => {
+    it("validates XML structure in response", async () => {
       // Arrange
-      mockFetch.mockImplementationOnce(() => 
-        mockResponse(fixtures.issueListResponse)
+      mockFetch.mockImplementationOnce(() =>
+        mockResponse(fixtures.issueListResponse),
       );
 
       // Act
@@ -71,11 +71,11 @@ describe('list_issues', () => {
       expect(xml).toMatch(/offset="\d+"/);
     });
 
-    it('returns valid MCP error response for API error', async () => {
+    it("returns valid MCP error response for API error", async () => {
       // Arrange
       const errorMessage = "Invalid query parameters";
-      mockFetch.mockImplementationOnce(() => 
-        mockErrorResponse(400, [errorMessage])
+      mockFetch.mockImplementationOnce(() =>
+        mockErrorResponse(400, [errorMessage]),
       );
 
       // Act
@@ -86,15 +86,13 @@ describe('list_issues', () => {
       expect(response.isError).toBe(true);
       expect(response.content[0]).toEqual({
         type: "text",
-        text: expect.stringContaining(errorMessage)
+        text: expect.stringContaining(errorMessage),
       });
     });
 
-    it('returns valid MCP error response for network error', async () => {
+    it("returns valid MCP error response for network error", async () => {
       // Arrange
-      mockFetch.mockImplementationOnce(() => 
-        mockNetworkError("Network error")
-      );
+      mockFetch.mockImplementationOnce(() => mockNetworkError("Network error"));
 
       // Act
       const response = await handlers.list_issues({});
@@ -104,27 +102,27 @@ describe('list_issues', () => {
       expect(response.isError).toBe(true);
       expect(response.content[0]).toEqual({
         type: "text",
-        text: expect.stringContaining("Network error")
+        text: expect.stringContaining("Network error"),
       });
     });
   });
 
-  describe('Parameter Handling', () => {
+  describe("Parameter Handling", () => {
     const DEFAULT_PAGINATION = {
       offset: "0",
-      limit: "25"
+      limit: "25",
     };
 
-    it('handles pagination parameters correctly', async () => {
+    it("handles pagination parameters correctly", async () => {
       // Arrange
-      mockFetch.mockImplementationOnce(() => 
-        mockResponse(fixtures.issueListResponse)
+      mockFetch.mockImplementationOnce(() =>
+        mockResponse(fixtures.issueListResponse),
       );
 
       // Act
       const response = await handlers.list_issues({
         offset: 10,
-        limit: 50
+        limit: 50,
       });
 
       // Assert
@@ -134,20 +132,20 @@ describe('list_issues', () => {
       expect(params).toEqual({
         ...DEFAULT_PAGINATION,
         offset: "10",
-        limit: "50"
+        limit: "50",
       });
     });
 
-    it('applies filters correctly', async () => {
+    it("applies filters correctly", async () => {
       // Arrange
-      mockFetch.mockImplementationOnce(() => 
-        mockResponse(fixtures.issueListResponse)
+      mockFetch.mockImplementationOnce(() =>
+        mockResponse(fixtures.issueListResponse),
       );
 
       const filters: IssueListParams = {
         project_id: 1,
         status_id: "open",
-        assigned_to_id: "me"
+        assigned_to_id: "me",
       };
 
       // Act
@@ -161,20 +159,20 @@ describe('list_issues', () => {
         ...DEFAULT_PAGINATION,
         project_id: "1",
         status_id: "open",
-        assigned_to_id: "me"
+        assigned_to_id: "me",
       });
     });
 
-    it('handles invalid parameters correctly', async () => {
+    it("handles invalid parameters correctly", async () => {
       // Arrange
-      mockFetch.mockImplementationOnce(() => 
-        mockResponse(fixtures.issueListResponse)
+      mockFetch.mockImplementationOnce(() =>
+        mockResponse(fixtures.issueListResponse),
       );
 
       // Act
       const response = await handlers.list_issues({
-        offset: -1,  // Invalid offset
-        limit: 101   // Invalid limit
+        offset: -1, // Invalid offset
+        limit: 101, // Invalid limit
       });
 
       // Assert
@@ -184,11 +182,11 @@ describe('list_issues', () => {
     });
   });
 
-  describe('Response Content', () => {
-    it('includes all required issue fields in XML', async () => {
+  describe("Response Content", () => {
+    it("includes all required issue fields in XML", async () => {
       // Arrange
-      mockFetch.mockImplementationOnce(() => 
-        mockResponse(fixtures.issueListResponse)
+      mockFetch.mockImplementationOnce(() =>
+        mockResponse(fixtures.issueListResponse),
       );
 
       // Act
@@ -197,7 +195,7 @@ describe('list_issues', () => {
       // Assert
       assertMcpToolResponse(response);
       const xml = response.content[0].text;
-      
+
       // 必須フィールドの存在確認
       expect(xml).toMatch(/<id>\d+<\/id>/);
       expect(xml).toMatch(/<subject>.+<\/subject>/);
@@ -206,15 +204,15 @@ describe('list_issues', () => {
       expect(xml).toMatch(/<priority>.+<\/priority>/);
     });
 
-    it('handles empty result set correctly', async () => {
+    it("handles empty result set correctly", async () => {
       // Arrange
-      mockFetch.mockImplementationOnce(() => 
+      mockFetch.mockImplementationOnce(() =>
         mockResponse({
           issues: [],
           total_count: 0,
           offset: 0,
-          limit: 25
-        })
+          limit: 25,
+        }),
       );
 
       // Act
@@ -229,19 +227,21 @@ describe('list_issues', () => {
       expect(xml).toMatch(/<issues.*\/>/);
     });
 
-    it('escapes special XML characters in text fields', async () => {
+    it("escapes special XML characters in text fields", async () => {
       // Arrange
       const issueWithSpecialChars = {
         ...fixtures.issueListResponse,
-        issues: [{
-          ...fixtures.issueListResponse.issues[0],
-          subject: 'Test & Demo < > " \' Issue',
-          description: 'Contains & < > " \' special chars'
-        }]
+        issues: [
+          {
+            ...fixtures.issueListResponse.issues[0],
+            subject: "Test & Demo < > \" ' Issue",
+            description: "Contains & < > \" ' special chars",
+          },
+        ],
       };
 
-      mockFetch.mockImplementationOnce(() => 
-        mockResponse(issueWithSpecialChars)
+      mockFetch.mockImplementationOnce(() =>
+        mockResponse(issueWithSpecialChars),
       );
 
       // Act
@@ -258,12 +258,10 @@ describe('list_issues', () => {
     });
   });
 
-  describe('Error Handling', () => {
-    it('handles network errors correctly', async () => {
+  describe("Error Handling", () => {
+    it("handles network errors correctly", async () => {
       // Arrange
-      mockFetch.mockImplementationOnce(() => 
-        mockNetworkError("Network error")
-      );
+      mockFetch.mockImplementationOnce(() => mockNetworkError("Network error"));
 
       // Act
       const response = await handlers.list_issues({});
@@ -274,10 +272,10 @@ describe('list_issues', () => {
       expect(response.content[0].text).toMatch(/network error/i);
     });
 
-    it('handles API errors correctly', async () => {
+    it("handles API errors correctly", async () => {
       // Arrange
-      mockFetch.mockImplementationOnce(() => 
-        mockErrorResponse(500, ["Internal server error"])
+      mockFetch.mockImplementationOnce(() =>
+        mockErrorResponse(500, ["Internal server error"]),
       );
 
       // Act
@@ -289,10 +287,10 @@ describe('list_issues', () => {
       expect(response.content[0].text).toMatch(/internal server error/i);
     });
 
-    it('handles rate limiting correctly', async () => {
+    it("handles rate limiting correctly", async () => {
       // Arrange
-      mockFetch.mockImplementationOnce(() => 
-        mockErrorResponse(429, ["Too many requests"])
+      mockFetch.mockImplementationOnce(() =>
+        mockErrorResponse(429, ["Too many requests"]),
       );
 
       // Act

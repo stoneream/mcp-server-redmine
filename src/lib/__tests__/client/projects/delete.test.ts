@@ -1,6 +1,6 @@
-import { jest, /*expect,*/ describe, it, beforeEach } from '@jest/globals';
-import type { Mock } from 'jest-mock';
-import { ProjectsClient } from '../../../client/projects.js';
+import { jest, /*expect,*/ describe, it, beforeEach } from "@jest/globals";
+import type { Mock } from "jest-mock";
+import { ProjectsClient } from "../../../client/projects.js";
 // import { mockResponse, mockErrorResponse } from '../../helpers/mocks.js'; // Unused
 // import * as fixtures from '../../helpers/fixtures.js'; // Unused
 // import config from '../../../config.js'; // Unused
@@ -13,7 +13,6 @@ describe("Projects API (DELETE)", () => {
   let mockFetch: Mock;
 
   beforeEach(() => {
-     
     client = new ProjectsClient();
     mockFetch = jest.spyOn(global, "fetch") as Mock;
     mockFetch.mockReset();

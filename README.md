@@ -125,6 +125,7 @@ pnpm dlx @modelcontextprotocol/inspector dist/index.js
 ```
 
 #### CLI Mode
+
 #### CLI Testing Commands
 
 Here are practical examples for testing the Redmine MCP Server using CLI mode.
@@ -384,6 +385,24 @@ pnpm build
 
 # Start development server
 pnpm dev
+```
+
+### Checks
+
+CI (`.github/workflows/ci.yml`) runs the following on every pull request and on pushes to `main`. Run them locally before pushing.
+
+```bash
+# Check formatting (pnpm format to fix)
+pnpm format:check
+
+# Lint
+pnpm lint
+
+# Type-check, including test files
+pnpm typecheck
+
+# Run tests
+pnpm test
 ```
 
 ### Architecture Decision Records

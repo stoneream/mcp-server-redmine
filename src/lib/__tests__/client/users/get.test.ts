@@ -1,5 +1,5 @@
-import { jest, expect, describe, it, beforeEach } from '@jest/globals';
-import type { Mock } from 'jest-mock';
+import { jest, expect, describe, it, beforeEach } from "@jest/globals";
+import type { Mock } from "jest-mock";
 import { UsersClient } from "../../../client/users.js";
 import { mockResponse, mockErrorResponse } from "../../helpers/mocks.js";
 import * as fixtures from "../../helpers/fixtures.js";
@@ -22,7 +22,7 @@ describe("Users API (GET)", () => {
     it("fetches users list without parameters", async () => {
       // Arrange
       mockFetch.mockImplementationOnce(async () =>
-        mockResponse(fixtures.userListResponse)
+        mockResponse(fixtures.userListResponse),
       );
 
       // Act
@@ -38,7 +38,7 @@ describe("Users API (GET)", () => {
             Accept: "application/json",
             "X-Redmine-API-Key": config.redmine.apiKey,
           }),
-        })
+        }),
       );
       expect(result).toEqual(fixtures.userListResponse);
     });
@@ -53,7 +53,7 @@ describe("Users API (GET)", () => {
         limit: 25,
       };
       mockFetch.mockImplementationOnce(async () =>
-        mockResponse(fixtures.userListResponse)
+        mockResponse(fixtures.userListResponse),
       );
 
       // Act
@@ -74,12 +74,12 @@ describe("Users API (GET)", () => {
     it("handles forbidden error (non-admin access)", async () => {
       // Arrange
       mockFetch.mockImplementationOnce(async () =>
-        mockErrorResponse(403, ["Forbidden. Admin privileges required."])
+        mockErrorResponse(403, ["Forbidden. Admin privileges required."]),
       );
 
       // Act & Assert
       await expect(client.getUsers()).rejects.toThrow(
-        "Redmine API error: 403 Error\nForbidden. Admin privileges required."
+        "Redmine API error: 403 Error\nForbidden. Admin privileges required.",
       );
     });
   });
@@ -88,7 +88,7 @@ describe("Users API (GET)", () => {
     it("fetches single user successfully", async () => {
       // Arrange
       mockFetch.mockImplementationOnce(async () =>
-        mockResponse(fixtures.singleUserResponse)
+        mockResponse(fixtures.singleUserResponse),
       );
 
       const userId = fixtures.singleUserResponse.user.id;
@@ -97,10 +97,7 @@ describe("Users API (GET)", () => {
       const result = await client.getUser(userId);
 
       // Assert
-      const expectedUrl = new URL(
-        `/users/${userId}.json`,
-        config.redmine.host
-      );
+      const expectedUrl = new URL(`/users/${userId}.json`, config.redmine.host);
       expect(mockFetch).toHaveBeenCalledWith(
         expectedUrl.toString(),
         expect.objectContaining({
@@ -109,7 +106,7 @@ describe("Users API (GET)", () => {
             Accept: "application/json",
             "X-Redmine-API-Key": config.redmine.apiKey,
           }),
-        })
+        }),
       );
       expect(result).toEqual(fixtures.singleUserResponse);
     });
@@ -117,26 +114,23 @@ describe("Users API (GET)", () => {
     it("fetches current user successfully", async () => {
       // Arrange
       mockFetch.mockImplementationOnce(async () =>
-        mockResponse(fixtures.singleUserResponse)
+        mockResponse(fixtures.singleUserResponse),
       );
 
       // Act
       const result = await client.getUser("current");
 
       // Assert
-      const expectedUrl = new URL(
-      "/users/current.json",
-      config.redmine.host
-      );
+      const expectedUrl = new URL("/users/current.json", config.redmine.host);
       expect(mockFetch).toHaveBeenCalledWith(
-      expectedUrl.toString(),
-      expect.objectContaining({
-      method: "GET",
-      headers: expect.objectContaining({
-      Accept: "application/json",
-      "X-Redmine-API-Key": config.redmine.apiKey,
-      }),
-      })
+        expectedUrl.toString(),
+        expect.objectContaining({
+          method: "GET",
+          headers: expect.objectContaining({
+            Accept: "application/json",
+            "X-Redmine-API-Key": config.redmine.apiKey,
+          }),
+        }),
       );
       expect(result).toEqual(fixtures.singleUserResponse);
     });
@@ -145,7 +139,7 @@ describe("Users API (GET)", () => {
       it("includes single type of associated data", async () => {
         // Arrange
         mockFetch.mockImplementationOnce(async () =>
-          mockResponse(fixtures.singleUserWithIncludesResponse)
+          mockResponse(fixtures.singleUserWithIncludesResponse),
         );
 
         // Act
@@ -156,28 +150,28 @@ describe("Users API (GET)", () => {
         const [url] = mockFetch.mock.calls[0] as [string, ...unknown[]];
         const { params: actualParams } = parseUrl(url);
         expect(actualParams).toEqual({
-          include: "memberships"
+          include: "memberships",
         });
         // The following line would now cause an error if uncommented, as `result` is not defined.
-        // expect(result.user.memberships).toBeDefined(); 
+        // expect(result.user.memberships).toBeDefined();
       });
 
       it("includes multiple types of associated data", async () => {
         // Arrange
         mockFetch.mockImplementationOnce(async () =>
-          mockResponse(fixtures.singleUserWithIncludesResponse)
+          mockResponse(fixtures.singleUserWithIncludesResponse),
         );
 
         // Act
         const result = await client.getUser(1, {
-          include: "memberships,groups"
+          include: "memberships,groups",
         });
 
         // Assert
         const [url] = mockFetch.mock.calls[0] as [string, ...unknown[]];
         const { params: actualParams } = parseUrl(url);
         expect(actualParams).toEqual({
-          include: "memberships,groups"
+          include: "memberships,groups",
         });
         expect(result.user.memberships).toBeDefined();
         expect(result.user.groups).toBeDefined();
@@ -188,30 +182,30 @@ describe("Users API (GET)", () => {
       it("handles invalid include parameter", async () => {
         // Act & Assert
         await expect(
-          client.getUser(1, { include: "invalid,values" })
-        ).rejects.toThrow("Invalid include parameter. Valid values are: memberships, groups");
+          client.getUser(1, { include: "invalid,values" }),
+        ).rejects.toThrow(
+          "Invalid include parameter. Valid values are: memberships, groups",
+        );
       });
 
       it("handles user not found error", async () => {
         // Arrange
         mockFetch.mockImplementationOnce(async () =>
-          mockErrorResponse(404, ["User not found"])
+          mockErrorResponse(404, ["User not found"]),
         );
 
         // Act & Assert
-        await expect(client.getUser(999))
-          .rejects.toThrow(RedmineApiError);
+        await expect(client.getUser(999)).rejects.toThrow(RedmineApiError);
       });
 
       it("handles unauthorized access", async () => {
         // Arrange
         mockFetch.mockImplementationOnce(async () =>
-          mockErrorResponse(403, ["Unauthorized access"])
+          mockErrorResponse(403, ["Unauthorized access"]),
         );
 
         // Act & Assert
-        await expect(client.getUser(1))
-          .rejects.toThrow(RedmineApiError);
+        await expect(client.getUser(1)).rejects.toThrow(RedmineApiError);
       });
     });
   });
@@ -220,17 +214,14 @@ describe("Users API (GET)", () => {
     it("fetches current user as a shorthand", async () => {
       // Arrange
       mockFetch.mockImplementationOnce(async () =>
-        mockResponse(fixtures.singleUserResponse)
+        mockResponse(fixtures.singleUserResponse),
       );
 
       // Act
       const result = await client.getCurrentUser();
 
       // Assert
-      const expectedUrl = new URL(
-        "/users/current.json",
-        config.redmine.host
-      );
+      const expectedUrl = new URL("/users/current.json", config.redmine.host);
       expect(mockFetch).toHaveBeenCalledWith(
         expectedUrl.toString(),
         expect.objectContaining({
@@ -239,7 +230,7 @@ describe("Users API (GET)", () => {
             Accept: "application/json",
             "X-Redmine-API-Key": config.redmine.apiKey,
           }),
-        })
+        }),
       );
       expect(result).toEqual(fixtures.singleUserResponse);
     });
@@ -247,19 +238,19 @@ describe("Users API (GET)", () => {
     it("fetches current user with includes", async () => {
       // Arrange
       mockFetch.mockImplementationOnce(async () =>
-        mockResponse(fixtures.singleUserWithIncludesResponse)
+        mockResponse(fixtures.singleUserWithIncludesResponse),
       );
 
       // Act
       const result = await client.getCurrentUser({
-        include: "memberships,groups"
+        include: "memberships,groups",
       });
 
       // Assert
       const [url] = mockFetch.mock.calls[0] as [string, ...unknown[]];
       const { params: actualParams } = parseUrl(url);
       expect(actualParams).toEqual({
-        include: "memberships,groups"
+        include: "memberships,groups",
       });
       expect(result.user.memberships).toBeDefined();
       expect(result.user.groups).toBeDefined();

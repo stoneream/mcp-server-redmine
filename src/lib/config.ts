@@ -1,5 +1,5 @@
 import { z } from "zod";
-import dotenv from 'dotenv';
+import dotenv from "dotenv";
 
 // .envファイルの読み込み
 dotenv.config();

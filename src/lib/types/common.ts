@@ -26,9 +26,4 @@ export interface RedmineErrorResponse {
 }
 
 // SDKからの再エクスポート
-export {
-  Tool,
-  TextContentSchema,
-  ImageContentSchema,
-  EmbeddedResourceSchema,
-};
+export { Tool, TextContentSchema, ImageContentSchema, EmbeddedResourceSchema };
