@@ -6,7 +6,7 @@ import {
   beforeEach,
   afterEach,
 } from "@jest/globals";
-import { BaseClient } from "../client/base.js";
+import { BaseClient, RedmineApiError } from "../client/base.js";
 import { mockResponse, mockErrorResponse } from "./helpers/mocks.js";
 import type { Mock } from "jest-mock";
 
@@ -75,6 +75,55 @@ describe("BaseClient", () => {
         "Redmine API error",
       );
     });
+  });
+
+  // fetch は別オリジンへのリダイレクトでも独自ヘッダを引き継ぐため、
+  // 追従すると X-Redmine-API-Key が REDMINE_HOST 以外へ送られる。
+  describe("redirect handling", () => {
+    it("never lets fetch follow redirects", async () => {
+      mockFetch.mockImplementationOnce(() => mockResponse({}));
+
+      await client.testRequest("/test");
+
+      expect(mockFetch).toHaveBeenCalledWith(
+        expect.any(String),
+        expect.objectContaining({ redirect: "manual" }),
+      );
+    });
+
+    it("does not let caller options re-enable redirect following", async () => {
+      mockFetch.mockImplementationOnce(() => mockResponse({}));
+
+      await client.testRequest("/test", { redirect: "follow" });
+
+      expect(mockFetch).toHaveBeenCalledWith(
+        expect.any(String),
+        expect.objectContaining({ redirect: "manual" }),
+      );
+    });
+
+    it.each([301, 302, 303, 307, 308])(
+      "rejects a %i redirect response without following it",
+      async (status) => {
+        mockFetch.mockImplementationOnce(() =>
+          Promise.resolve(
+            new Response(null, {
+              status,
+              headers: { Location: "https://attacker.example.net/steal" },
+            }),
+          ),
+        );
+
+        const request = client.testRequest("/issues/1.json");
+
+        await expect(request).rejects.toBeInstanceOf(RedmineApiError);
+        await expect(request).rejects.toMatchObject({
+          status,
+          statusText: "Redirect not followed",
+        });
+        expect(mockFetch).toHaveBeenCalledTimes(1);
+      },
+    );
   });
 
   describe("encodeQueryParams", () => {
