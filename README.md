@@ -331,8 +331,13 @@ Available information varies based on user permission levels. For details, see [
 
 ### Requirements
 
-- Node.js 22 or higher
-- pnpm 10 or higher (run `corepack enable` to use the version pinned in `package.json`)
+- [mise](https://mise.jdx.dev/)
+
+The Node.js and pnpm versions are pinned in `mise.toml`. Install them with:
+
+```bash
+mise install
+```
 
 ### Libraries
 
@@ -372,6 +377,9 @@ Available information varies based on user permission levels. For details, see [
 ### Building
 
 ```bash
+# Install Node.js and pnpm
+mise install
+
 # Install dependencies
 pnpm install
 

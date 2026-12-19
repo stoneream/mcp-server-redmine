@@ -139,8 +139,13 @@ pnpm dlx @modelcontextprotocol/inspector dist/index.js
 
 ### 必要な環境
 
-- Node.js 22 以上
-- pnpm 10 以上（`corepack enable` で `package.json` に固定されたバージョンを利用できます）
+- [mise](https://mise.jdx.dev/)
+
+Node.js と pnpm のバージョンは `mise.toml` で固定しています。次のコマンドでインストールできます。
+
+```bash
+mise install
+```
 
 ### 使用ライブラリ
 
@@ -180,7 +185,10 @@ pnpm dlx @modelcontextprotocol/inspector dist/index.js
 ### ビルド
 
 ```bash
-# インストール
+# Node.js と pnpm のインストール
+mise install
+
+# 依存パッケージのインストール
 pnpm install
 
 # ビルド
