@@ -106,7 +106,7 @@ Set the following environment variables:
 
 ```bash
 # Run tests
-npm test
+pnpm test
 ```
 
 For data safety, only GET operations are included in tests.
@@ -121,13 +121,13 @@ Use [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector) to ver
 
 ```bash
 # Build
-npm run build
+pnpm build
 
 # Set execute permission (important)
 chmod +x dist/index.js
 
 # Launch inspector
-npx @modelcontextprotocol/inspector dist/index.js
+pnpm dlx @modelcontextprotocol/inspector dist/index.js
 ```
 
 #### CLI Mode
@@ -139,7 +139,7 @@ Here are practical examples for testing the Redmine MCP Server using CLI mode.
 
 ```bash
 # Build the project
-npm run build
+pnpm build
 
 # Set execute permission
 chmod +x dist/index.js
@@ -154,7 +154,7 @@ export REDMINE_HOST=http://localhost:3000  # or your Redmine server URL
 1. **List available tools:**
 
    ```bash
-   npx @modelcontextprotocol/inspector --cli \
+   pnpm dlx @modelcontextprotocol/inspector --cli \
      -e REDMINE_API_KEY=$REDMINE_API_KEY \
      -e REDMINE_HOST=$REDMINE_HOST \
      node dist/index.js \
@@ -165,7 +165,7 @@ export REDMINE_HOST=http://localhost:3000  # or your Redmine server URL
 
    ```bash
    # List issues (with limit)
-   npx @modelcontextprotocol/inspector --cli \
+   pnpm dlx @modelcontextprotocol/inspector --cli \
      -e REDMINE_API_KEY=$REDMINE_API_KEY \
      -e REDMINE_HOST=$REDMINE_HOST \
      node dist/index.js \
@@ -174,7 +174,7 @@ export REDMINE_HOST=http://localhost:3000  # or your Redmine server URL
      --tool-arg limit=5
 
    # Get specific issue details
-   npx @modelcontextprotocol/inspector --cli \
+   pnpm dlx @modelcontextprotocol/inspector --cli \
      -e REDMINE_API_KEY=$REDMINE_API_KEY \
      -e REDMINE_HOST=$REDMINE_HOST \
      node dist/index.js \
@@ -183,7 +183,7 @@ export REDMINE_HOST=http://localhost:3000  # or your Redmine server URL
      --tool-arg id=1
 
    # Filter issues by project
-   npx @modelcontextprotocol/inspector --cli \
+   pnpm dlx @modelcontextprotocol/inspector --cli \
      -e REDMINE_API_KEY=$REDMINE_API_KEY \
      -e REDMINE_HOST=$REDMINE_HOST \
      node dist/index.js \
@@ -197,7 +197,7 @@ export REDMINE_HOST=http://localhost:3000  # or your Redmine server URL
 
    ```bash
    # List all projects
-   npx @modelcontextprotocol/inspector --cli \
+   pnpm dlx @modelcontextprotocol/inspector --cli \
      -e REDMINE_API_KEY=$REDMINE_API_KEY \
      -e REDMINE_HOST=$REDMINE_HOST \
      node dist/index.js \
@@ -205,7 +205,7 @@ export REDMINE_HOST=http://localhost:3000  # or your Redmine server URL
      --tool-name list_projects
 
    # Get specific project details
-   npx @modelcontextprotocol/inspector --cli \
+   pnpm dlx @modelcontextprotocol/inspector --cli \
      -e REDMINE_API_KEY=$REDMINE_API_KEY \
      -e REDMINE_HOST=$REDMINE_HOST \
      node dist/index.js \
@@ -218,7 +218,7 @@ export REDMINE_HOST=http://localhost:3000  # or your Redmine server URL
 
    ```bash
    # List users
-   npx @modelcontextprotocol/inspector --cli \
+   pnpm dlx @modelcontextprotocol/inspector --cli \
      -e REDMINE_API_KEY=$REDMINE_API_KEY \
      -e REDMINE_HOST=$REDMINE_HOST \
      node dist/index.js \
@@ -226,7 +226,7 @@ export REDMINE_HOST=http://localhost:3000  # or your Redmine server URL
      --tool-name list_users
 
    # Get specific user details
-   npx @modelcontextprotocol/inspector --cli \
+   pnpm dlx @modelcontextprotocol/inspector --cli \
      -e REDMINE_API_KEY=$REDMINE_API_KEY \
      -e REDMINE_HOST=$REDMINE_HOST \
      node dist/index.js \
@@ -239,7 +239,7 @@ export REDMINE_HOST=http://localhost:3000  # or your Redmine server URL
 
    ```bash
    # List time entries
-   npx @modelcontextprotocol/inspector --cli \
+   pnpm dlx @modelcontextprotocol/inspector --cli \
      -e REDMINE_API_KEY=$REDMINE_API_KEY \
      -e REDMINE_HOST=$REDMINE_HOST \
      node dist/index.js \
@@ -248,7 +248,7 @@ export REDMINE_HOST=http://localhost:3000  # or your Redmine server URL
      --tool-arg limit=5
 
    # Get specific time entry details
-   npx @modelcontextprotocol/inspector --cli \
+   pnpm dlx @modelcontextprotocol/inspector --cli \
      -e REDMINE_API_KEY=$REDMINE_API_KEY \
      -e REDMINE_HOST=$REDMINE_HOST \
      node dist/index.js \
@@ -261,7 +261,7 @@ export REDMINE_HOST=http://localhost:3000  # or your Redmine server URL
 
 ```bash
 # Filter issues by status
-npx @modelcontextprotocol/inspector --cli \
+pnpm dlx @modelcontextprotocol/inspector --cli \
   -e REDMINE_API_KEY=$REDMINE_API_KEY \
   -e REDMINE_HOST=$REDMINE_HOST \
   node dist/index.js \
@@ -271,7 +271,7 @@ npx @modelcontextprotocol/inspector --cli \
   --tool-arg limit=5
 
 # Search issues by keyword
-npx @modelcontextprotocol/inspector --cli \
+pnpm dlx @modelcontextprotocol/inspector --cli \
   -e REDMINE_API_KEY=$REDMINE_API_KEY \
   -e REDMINE_HOST=$REDMINE_HOST \
   node dist/index.js \
@@ -281,7 +281,7 @@ npx @modelcontextprotocol/inspector --cli \
   --tool-arg limit=3
 
 # Get time entries for specific project
-npx @modelcontextprotocol/inspector --cli \
+pnpm dlx @modelcontextprotocol/inspector --cli \
   -e REDMINE_API_KEY=$REDMINE_API_KEY \
   -e REDMINE_HOST=$REDMINE_HOST \
   node dist/index.js \
@@ -311,7 +311,7 @@ npx @modelcontextprotocol/inspector --cli \
 
 - **Build issues**: Make sure the project is built and permissions are set:
   ```bash
-  npm run build
+  pnpm build
   chmod +x dist/index.js
   ls -la dist/index.js
   ```
@@ -334,7 +334,7 @@ Available information varies based on user permission levels. For details, see [
 ### Requirements
 
 - Node.js 18 or higher
-- npm 9 or higher
+- pnpm 10 or higher (run `corepack enable` to use the version pinned in `package.json`)
 
 ### Libraries
 
@@ -374,13 +374,13 @@ Available information varies based on user permission levels. For details, see [
 
 ```bash
 # Install dependencies
-npm install
+pnpm install
 
 # Build
-npm run build
+pnpm build
 
 # Start development server
-npm run dev
+pnpm dev
 ```
 
 ### Architecture Decision Records

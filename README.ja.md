@@ -102,7 +102,7 @@ Claude でこのサーバーを利用する場合、以下のような設定を�
 
 ```bash
 # テストの実行
-npm test
+pnpm test
 ```
 
 データの安全性のため、GET 操作のみをテスト対象としています。
@@ -113,13 +113,13 @@ npm test
 
 ```bash
 # ビルド
-npm run build
+pnpm build
 
 # 実行権限の付与（重要）
 chmod +x dist/index.js
 
 # インスペクタの起動
-npx @modelcontextprotocol/inspector dist/index.js
+pnpm dlx @modelcontextprotocol/inspector dist/index.js
 ```
 
 ## 権限について
@@ -140,7 +140,7 @@ npx @modelcontextprotocol/inspector dist/index.js
 ### 必要な環境
 
 - Node.js 18 以上
-- npm 9 以上
+- pnpm 10 以上（`corepack enable` で `package.json` に固定されたバージョンを利用できます）
 
 ### 使用ライブラリ
 
@@ -180,13 +180,13 @@ npx @modelcontextprotocol/inspector dist/index.js
 
 ```bash
 # インストール
-npm install
+pnpm install
 
 # ビルド
-npm run build
+pnpm build
 
 # 開発サーバーの起動
-npm run dev
+pnpm dev
 ```
 
 ### アーキテクチャ決定記録

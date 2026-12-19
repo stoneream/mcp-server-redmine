@@ -5,18 +5,21 @@ FROM node:18-alpine AS builder
 # Create app directory
 WORKDIR /app
 
-# Copy package.json and package-lock.json
-COPY package.json package-lock.json ./
+# Copy package.json and pnpm-lock.yaml
+COPY package.json pnpm-lock.yaml ./
+
+# Install pnpm at the version pinned by the packageManager field in package.json
+RUN npm install -g "$(node -p 'require("./package.json").packageManager')"
 
 # Install app dependencies
-RUN npm install
+RUN pnpm install --frozen-lockfile
 
 # Copy the application code
 COPY src ./src
 COPY tsconfig.json ./
 
 # Build the application
-RUN npm run build
+RUN pnpm build
 
 # Use a new stage to reduce the size of the final image
 FROM node:18-alpine
