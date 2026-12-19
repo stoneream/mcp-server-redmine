@@ -32,3 +32,16 @@ updates:
       day: "monday"
       time: "09:00"
       timezone: "Asia/Tokyo"
+
+  # Actions used in .github/workflows (pinned by commit SHA)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Tokyo"
+    groups:
+      github-actions:
+        patterns:
+          - "*"

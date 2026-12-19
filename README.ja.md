@@ -198,6 +198,24 @@ pnpm build
 pnpm dev
 ```
 
+### チェック
+
+CI（`.github/workflows/ci.yml`）は、プルリクエストと `main` への push のたびに以下を実行します。push 前にローカルでも実行してください。
+
+```bash
+# フォーマットの確認（修正は pnpm format）
+pnpm format:check
+
+# Lint
+pnpm lint
+
+# 型チェック（テストファイルを含む）
+pnpm typecheck
+
+# テストの実行
+pnpm test
+```
+
 ### アーキテクチャ決定記録
 
 プロジェクトの主要な設計判断は `docs/adr` に記録されています。新しい機能の追加や変更を行う際は、これらのドキュメントを参照してください。

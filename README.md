@@ -387,6 +387,24 @@ pnpm build
 pnpm dev
 ```
 
+### Checks
+
+CI (`.github/workflows/ci.yml`) runs the following on every pull request and on pushes to `main`. Run them locally before pushing.
+
+```bash
+# Check formatting (pnpm format to fix)
+pnpm format:check
+
+# Lint
+pnpm lint
+
+# Type-check, including test files
+pnpm typecheck
+
+# Run tests
+pnpm test
+```
+
 ### Architecture Decision Records
 
 Major design decisions are documented in `docs/adr`. Refer to these documents when adding or modifying features.
