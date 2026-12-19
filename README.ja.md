@@ -173,6 +173,7 @@ pnpm dlx @modelcontextprotocol/inspector dist/index.js
 │   └── adr/             # アーキテクチャ決定記録
 ├── package.json         # プロジェクト設定
 ├── tsconfig.json        # TypeScript設定
+├── tsconfig.build.json  # ビルド用設定（__tests__を除外）
 └── README.ja.md         # ドキュメント
 ```
 

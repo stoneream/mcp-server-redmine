@@ -367,6 +367,7 @@ Available information varies based on user permission levels. For details, see [
 │   └── adr/              # Architecture Decision Records
 ├── package.json          # Project configuration
 ├── tsconfig.json         # TypeScript configuration
+├── tsconfig.build.json   # Build-only config (excludes __tests__)
 └── README.md             # Documentation
 ```
 
