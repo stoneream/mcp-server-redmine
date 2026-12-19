@@ -6,7 +6,10 @@ import {
   extractPaginationParams,
   ValidationError,
 } from "./types.js";
-import type { RedmineTimeEntryCreate, RedmineTimeEntryUpdate } from "../lib/types/index.js";
+import type {
+  RedmineTimeEntryCreate,
+  RedmineTimeEntryUpdate,
+} from "../lib/types/index.js";
 import * as formatters from "../formatters/index.js";
 
 /**
@@ -22,7 +25,9 @@ function isValidDate(date: string): boolean {
 /**
  * Extract and validate time entry parameters
  */
-function extractTimeEntryParams(args: Record<string, unknown>): Record<string, unknown> {
+function extractTimeEntryParams(
+  args: Record<string, unknown>,
+): Record<string, unknown> {
   const params: Record<string, unknown> = {};
 
   if ("project_id" in args) {
@@ -32,7 +37,9 @@ function extractTimeEntryParams(args: Record<string, unknown>): Record<string, u
 
   if (typeof args.spent_on === "string") {
     if (!isValidDate(args.spent_on)) {
-      throw new ValidationError("Invalid date format for spent_on. Use YYYY-MM-DD");
+      throw new ValidationError(
+        "Invalid date format for spent_on. Use YYYY-MM-DD",
+      );
     }
     params.spent_on = args.spent_on;
   }
@@ -66,11 +73,21 @@ function validateTimeEntryPayload(payload: Record<string, unknown>) {
     throw new ValidationError("hours must be a positive number");
   }
 
-  if ("spent_on" in payload && typeof payload.spent_on === "string" && !isValidDate(payload.spent_on)) {
-      throw new ValidationError("Invalid date format for spent_on. Use YYYY-MM-DD");
+  if (
+    "spent_on" in payload &&
+    typeof payload.spent_on === "string" &&
+    !isValidDate(payload.spent_on)
+  ) {
+    throw new ValidationError(
+      "Invalid date format for spent_on. Use YYYY-MM-DD",
+    );
   }
 
-  if ("comments" in payload && typeof payload.comments === "string" && payload.comments.length > 255) {
+  if (
+    "comments" in payload &&
+    typeof payload.comments === "string" &&
+    payload.comments.length > 255
+  ) {
     throw new ValidationError("comments must not exceed 255 characters");
   }
 }
@@ -78,12 +95,15 @@ function validateTimeEntryPayload(payload: Record<string, unknown>) {
 export function createTimeEntriesHandlers(context: HandlerContext) {
   const { client } = context;
 
-  const create_time_entry_generic = async (args: Record<string, unknown>): Promise<ToolResponse> => {
+  const create_time_entry_generic = async (
+    args: Record<string, unknown>,
+  ): Promise<ToolResponse> => {
     try {
       validateTimeEntryPayload(args);
 
       // HACK: Adjust the interface of the tool to match the type of client.timeEntries.createTimeEntry
-      const { issue_id, project_id, hours, activity_id, spent_on, comments } = args;
+      const { issue_id, project_id, hours, activity_id, spent_on, comments } =
+        args;
 
       const time_entry: RedmineTimeEntryCreate = {
         hours: asNumber(hours),
@@ -105,45 +125,76 @@ export function createTimeEntriesHandlers(context: HandlerContext) {
 
       const result = await client.timeEntries.createTimeEntry(time_entry);
       return {
-        content: [{ type: "text", text: formatters.formatTimeEntryResult(result.time_entry, "created") }],
+        content: [
+          {
+            type: "text",
+            text: formatters.formatTimeEntryResult(
+              result.time_entry,
+              "created",
+            ),
+          },
+        ],
         isError: false,
       };
     } catch (error) {
       return {
-        content: [{ type: "text", text: error instanceof Error ? error.message : String(error) }],
+        content: [
+          {
+            type: "text",
+            text: error instanceof Error ? error.message : String(error),
+          },
+        ],
         isError: true,
       };
     }
   };
 
   return {
-    list_time_entries: async (args: Record<string, unknown>): Promise<ToolResponse> => {
+    list_time_entries: async (
+      args: Record<string, unknown>,
+    ): Promise<ToolResponse> => {
       try {
         const validatedArgs = extractTimeEntryParams(args);
         const entries = await client.timeEntries.getTimeEntries(validatedArgs);
         return {
-          content: [{ type: "text", text: formatters.formatTimeEntries(entries) }],
+          content: [
+            { type: "text", text: formatters.formatTimeEntries(entries) },
+          ],
           isError: false,
         };
       } catch (error) {
         return {
-          content: [{ type: "text", text: error instanceof Error ? error.message : String(error) }],
+          content: [
+            {
+              type: "text",
+              text: error instanceof Error ? error.message : String(error),
+            },
+          ],
           isError: true,
         };
       }
     },
 
-    show_time_entry: async (args: Record<string, unknown>): Promise<ToolResponse> => {
+    show_time_entry: async (
+      args: Record<string, unknown>,
+    ): Promise<ToolResponse> => {
       try {
         const id = asNumber(args.id);
         const { time_entry } = await client.timeEntries.getTimeEntry(id);
         return {
-          content: [{ type: "text", text: formatters.formatTimeEntry(time_entry) }],
+          content: [
+            { type: "text", text: formatters.formatTimeEntry(time_entry) },
+          ],
           isError: false,
         };
       } catch (error) {
         return {
-          content: [{ type: "text", text: error instanceof Error ? error.message : String(error) }],
+          content: [
+            {
+              type: "text",
+              text: error instanceof Error ? error.message : String(error),
+            },
+          ],
           isError: true,
         };
       }
@@ -152,37 +203,61 @@ export function createTimeEntriesHandlers(context: HandlerContext) {
     create_time_entry_for_project: create_time_entry_generic,
     create_time_entry_for_issue: create_time_entry_generic,
 
-    update_time_entry: async (args: Record<string, unknown>): Promise<ToolResponse> => {
+    update_time_entry: async (
+      args: Record<string, unknown>,
+    ): Promise<ToolResponse> => {
       try {
         const id = asNumber(args.id);
         const { id: _, ...updateData } = args;
 
         validateTimeEntryPayload(updateData);
 
-        const { time_entry } = await client.timeEntries.updateTimeEntry(id, updateData as RedmineTimeEntryUpdate);
+        const { time_entry } = await client.timeEntries.updateTimeEntry(
+          id,
+          updateData as RedmineTimeEntryUpdate,
+        );
         return {
-          content: [{ type: "text", text: formatters.formatTimeEntryResult(time_entry, "updated") }],
+          content: [
+            {
+              type: "text",
+              text: formatters.formatTimeEntryResult(time_entry, "updated"),
+            },
+          ],
           isError: false,
         };
       } catch (error) {
         return {
-          content: [{ type: "text", text: error instanceof Error ? error.message : String(error) }],
+          content: [
+            {
+              type: "text",
+              text: error instanceof Error ? error.message : String(error),
+            },
+          ],
           isError: true,
         };
       }
     },
 
-    delete_time_entry: async (args: Record<string, unknown>): Promise<ToolResponse> => {
+    delete_time_entry: async (
+      args: Record<string, unknown>,
+    ): Promise<ToolResponse> => {
       try {
         const id = asNumber(args.id);
         await client.timeEntries.deleteTimeEntry(id);
         return {
-          content: [{ type: "text", text: formatters.formatTimeEntryDeleted(id) }],
+          content: [
+            { type: "text", text: formatters.formatTimeEntryDeleted(id) },
+          ],
           isError: false,
         };
       } catch (error) {
         return {
-          content: [{ type: "text", text: error instanceof Error ? error.message : String(error) }],
+          content: [
+            {
+              type: "text",
+              text: error instanceof Error ? error.message : String(error),
+            },
+          ],
           isError: true,
         };
       }

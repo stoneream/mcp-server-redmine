@@ -8,7 +8,7 @@ export class RedmineApiError extends Error {
   constructor(
     public readonly status: number,
     public readonly statusText: string,
-    public readonly errors: string[]
+    public readonly errors: string[],
   ) {
     super(`Redmine API error: ${status} ${statusText}
 ${errors ? errors.join(", ") : "Unknown error"}`);
@@ -17,7 +17,14 @@ ${errors ? errors.join(", ") : "Unknown error"}`);
 }
 
 // Define a more specific type for query parameter values
-type QueryParamValue = string | number | boolean | Date | (string | number | boolean)[] | undefined | null;
+type QueryParamValue =
+  | string
+  | number
+  | boolean
+  | Date
+  | (string | number | boolean)[]
+  | undefined
+  | null;
 
 /**
  * Redmine API クライアントベースクラス
@@ -28,16 +35,16 @@ export class BaseClient {
    */
   protected async performRequest<T>(
     path: string,
-    options?: RequestInit
+    options?: RequestInit,
   ): Promise<T> {
     const url = new URL(path, config.redmine.host);
 
     // デフォルトオプション
     const defaultOptions: RequestInit = {
-      method: 'GET',
+      method: "GET",
       headers: {
-        'X-Redmine-API-Key': config.redmine.apiKey,
-        'Content-Type': "application/json",
+        "X-Redmine-API-Key": config.redmine.apiKey,
+        "Content-Type": "application/json",
         Accept: "application/json",
       },
       // タイムアウト設定
@@ -67,11 +74,15 @@ export class BaseClient {
         if (contentType?.includes("application/json")) {
           try {
             // 読み込んだテキストをJSONとしてパース試行
-            const errorResponse = JSON.parse(responseText) as RedmineErrorResponse; // ★ 変更点: response.json()ではなくresponseTextをパース
+            const errorResponse = JSON.parse(
+              responseText,
+            ) as RedmineErrorResponse; // ★ 変更点: response.json()ではなくresponseTextをパース
             errorMessages = errorResponse.errors || ["Unknown error"];
-          } catch (e) {
+          } catch {
             // JSONパースに失敗した場合、テキストをそのままエラーメッセージとする
-            errorMessages = [`Failed to parse error response as JSON: ${responseText || "Empty response"}`];
+            errorMessages = [
+              `Failed to parse error response as JSON: ${responseText || "Empty response"}`,
+            ];
           }
         } else {
           // JSONでない場合はテキストをそのままエラーメッセージとする
@@ -81,7 +92,7 @@ export class BaseClient {
         throw new RedmineApiError(
           response.status,
           response.statusText,
-          errorMessages
+          errorMessages,
         );
       }
 
@@ -93,31 +104,26 @@ export class BaseClient {
       // レスポンスのJSONをパース (成功時)
       try {
         // 成功時は、レスポンスボディはまだ消費されていないので response.json() を呼べる
-        return await response.json() as T;
+        return (await response.json()) as T;
       } catch (error) {
-        throw new RedmineApiError(
-          response.status,
-          "Failed to parse response",
-          [(error as Error).message]
-        );
+        throw new RedmineApiError(response.status, "Failed to parse response", [
+          (error as Error).message,
+        ]);
       }
     } catch (error) {
       // ネットワークエラー等のfetch自体のエラー
       if (error instanceof RedmineApiError) {
         throw error;
       }
-      throw new RedmineApiError(
-        0,
-        "Network Error",
-        [(error as Error).message]
-      );
+      throw new RedmineApiError(0, "Network Error", [(error as Error).message]);
     }
   }
 
   /**
    * クエリパラメータをエンコードする
    */
-  protected encodeQueryParams(params: Record<string, QueryParamValue>): string { // Changed 'any' to 'QueryParamValue'
+  protected encodeQueryParams(params: Record<string, QueryParamValue>): string {
+    // Changed 'any' to 'QueryParamValue'
     const searchParams = new URLSearchParams();
 
     // nullやundefinedのパラメータを除外
@@ -125,11 +131,11 @@ export class BaseClient {
       if (value !== undefined && value !== null) {
         if (Array.isArray(value)) {
           // 配列の場合はカンマ区切りの文字列として設定
-          searchParams.set(key, value.join(','));
+          searchParams.set(key, value.join(","));
         } else if (value instanceof Date) {
           // Date型の場合はYYYY-MM-DD形式に変換
-          searchParams.set(key, value.toISOString().split('T')[0]);
-        } else if (typeof value === 'object') {
+          searchParams.set(key, value.toISOString().split("T")[0]);
+        } else if (typeof value === "object") {
           // オブジェクトの場合はJSON文字列化
           searchParams.set(key, JSON.stringify(value));
         } else {

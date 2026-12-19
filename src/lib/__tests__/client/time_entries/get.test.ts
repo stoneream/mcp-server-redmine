@@ -1,12 +1,12 @@
-import { jest, expect, describe, it, beforeEach } from '@jest/globals';
-import type { Mock } from 'jest-mock';
-import { TimeEntriesClient } from '../../../client/time_entries.js';
-import { mockResponse, mockErrorResponse } from '../../helpers/mocks.js';
-import * as fixtures from '../../helpers/fixtures.js';
-import config from '../../../config.js';
-import { RedmineApiError } from '../../../client/base.js';
-import { TimeEntryQueryParams } from '../../../types/time_entries/schema.js'; // Corrected import path and type name
-import { parseUrl } from '../../helpers/url.js';
+import { jest, expect, describe, it, beforeEach } from "@jest/globals";
+import type { Mock } from "jest-mock";
+import { TimeEntriesClient } from "../../../client/time_entries.js";
+import { mockResponse, mockErrorResponse } from "../../helpers/mocks.js";
+import * as fixtures from "../../helpers/fixtures.js";
+import config from "../../../config.js";
+import { RedmineApiError } from "../../../client/base.js";
+import { TimeEntryQueryParams } from "../../../types/time_entries/schema.js"; // Corrected import path and type name
+import { parseUrl } from "../../helpers/url.js";
 
 describe("Time Entries API (GET)", () => {
   let client: TimeEntriesClient;
@@ -22,7 +22,7 @@ describe("Time Entries API (GET)", () => {
     it("fetches time entries without parameters", async () => {
       // Arrange
       mockFetch.mockImplementationOnce(async () =>
-        mockResponse(fixtures.timeEntryListResponse)
+        mockResponse(fixtures.timeEntryListResponse),
       );
 
       // Act
@@ -38,7 +38,7 @@ describe("Time Entries API (GET)", () => {
             Accept: "application/json",
             "X-Redmine-API-Key": config.redmine.apiKey,
           }),
-        })
+        }),
       );
       expect(result).toEqual(fixtures.timeEntryListResponse);
     });
@@ -48,10 +48,10 @@ describe("Time Entries API (GET)", () => {
         // Arrange
         const params: TimeEntryQueryParams = {
           project_id: 1,
-          user_id: 1
+          user_id: 1,
         };
         mockFetch.mockImplementationOnce(async () =>
-          mockResponse(fixtures.timeEntryListResponse)
+          mockResponse(fixtures.timeEntryListResponse),
         );
 
         // Act
@@ -62,7 +62,7 @@ describe("Time Entries API (GET)", () => {
         const { params: actualParams } = parseUrl(url);
         expect(actualParams).toEqual({
           project_id: "1",
-          user_id: "1"
+          user_id: "1",
         });
       });
 
@@ -70,10 +70,10 @@ describe("Time Entries API (GET)", () => {
         // Arrange
         const params: TimeEntryQueryParams = {
           from: "2025-01-01",
-          to: "2025-01-31"
+          to: "2025-01-31",
         };
         mockFetch.mockImplementationOnce(async () =>
-          mockResponse(fixtures.timeEntryListResponse)
+          mockResponse(fixtures.timeEntryListResponse),
         );
 
         // Act
@@ -84,7 +84,7 @@ describe("Time Entries API (GET)", () => {
         const { params: actualParams } = parseUrl(url);
         expect(actualParams).toEqual({
           from: "2025-01-01",
-          to: "2025-01-31"
+          to: "2025-01-31",
         });
       });
 
@@ -92,10 +92,10 @@ describe("Time Entries API (GET)", () => {
         // Arrange
         const params: TimeEntryQueryParams = {
           offset: 25,
-          limit: 50
+          limit: 50,
         };
         mockFetch.mockImplementationOnce(async () =>
-          mockResponse(fixtures.timeEntryListResponse)
+          mockResponse(fixtures.timeEntryListResponse),
         );
 
         // Act
@@ -106,7 +106,7 @@ describe("Time Entries API (GET)", () => {
         const { params: actualParams } = parseUrl(url);
         expect(actualParams).toEqual({
           offset: "25",
-          limit: "50"
+          limit: "50",
         });
       });
     });
@@ -114,11 +114,15 @@ describe("Time Entries API (GET)", () => {
     it("handles error", async () => {
       // Arrange
       mockFetch.mockImplementationOnce(async () =>
-        mockErrorResponse(400, ["Invalid query parameters"])
+        mockErrorResponse(400, ["Invalid query parameters"]),
       );
 
       // Act & Assert
-      await expect(client.getTimeEntries({ invalid_param: "value" } as unknown as TimeEntryQueryParams)) // Use unknown to bypass type checking for test
+      await expect(
+        client.getTimeEntries({
+          invalid_param: "value",
+        } as unknown as TimeEntryQueryParams),
+      ) // Use unknown to bypass type checking for test
         .rejects.toThrow(RedmineApiError);
     });
   });
@@ -129,7 +133,7 @@ describe("Time Entries API (GET)", () => {
     it("fetches a single time entry", async () => {
       // Arrange
       mockFetch.mockImplementationOnce(async () =>
-        mockResponse(fixtures.singleTimeEntryResponse)
+        mockResponse(fixtures.singleTimeEntryResponse),
       );
 
       // Act
@@ -138,7 +142,7 @@ describe("Time Entries API (GET)", () => {
       // Assert
       const expectedUrl = new URL(
         `/time_entries/${timeEntryId}.json`,
-        config.redmine.host
+        config.redmine.host,
       );
       expect(mockFetch).toHaveBeenCalledWith(
         expectedUrl.toString(),
@@ -148,7 +152,7 @@ describe("Time Entries API (GET)", () => {
             Accept: "application/json",
             "X-Redmine-API-Key": config.redmine.apiKey,
           }),
-        })
+        }),
       );
       expect(result).toEqual(fixtures.singleTimeEntryResponse);
     });
@@ -156,7 +160,7 @@ describe("Time Entries API (GET)", () => {
     it("handles error", async () => {
       // Arrange
       mockFetch.mockImplementationOnce(async () =>
-        mockErrorResponse(404, ["Time entry not found"])
+        mockErrorResponse(404, ["Time entry not found"]),
       );
 
       // Act & Assert

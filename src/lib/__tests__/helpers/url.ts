@@ -7,6 +7,6 @@ export function parseUrl(url: string) {
   const urlObj = new URL(url);
   const base = `${urlObj.protocol}//${urlObj.host}${urlObj.pathname}`;
   const params = Object.fromEntries(urlObj.searchParams.entries());
-  
+
   return { base, params };
 }

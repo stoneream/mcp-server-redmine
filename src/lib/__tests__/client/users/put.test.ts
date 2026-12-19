@@ -1,5 +1,5 @@
-import { jest, /*expect,*/ describe, it, beforeEach } from '@jest/globals';
-import type { Mock } from 'jest-mock';
+import { jest, /*expect,*/ describe, it, beforeEach } from "@jest/globals";
+import type { Mock } from "jest-mock";
 import { UsersClient } from "../../../client/users.js";
 // import { mockResponse, mockErrorResponse } from "../../helpers/mocks.js"; // Unused
 // import * as fixtures from "../../helpers/fixtures.js"; // Unused due to userId being unused
@@ -14,7 +14,6 @@ describe("Users API (PUT)", () => {
   // const userId = fixtures.singleUserResponse.user.id; // Unused
 
   beforeEach(() => {
-     
     client = new UsersClient(); // Commented out as tests are skipped and client is unused
     mockFetch = jest.spyOn(global, "fetch") as Mock;
     mockFetch.mockReset();

@@ -12,22 +12,28 @@ import {
 import { ZodError } from "zod";
 
 export class ProjectsClient extends BaseClient {
-  async getProjects(params?: ProjectQueryParams): Promise<RedmineApiResponse<RedmineProject>> {
+  async getProjects(
+    params?: ProjectQueryParams,
+  ): Promise<RedmineApiResponse<RedmineProject>> {
     try {
-      const validatedParams = params ? ProjectQuerySchema.parse(params) : undefined;
-      const encodedParams = validatedParams ? {
-        ...validatedParams,
-        // Convert boolean to 0/1
-        ...(validatedParams.is_public !== undefined && {
-          is_public: validatedParams.is_public ? "1" : "0"
-        }),
-        // include is already a string, no need for conversion
-      } : undefined;
-      
+      const validatedParams = params
+        ? ProjectQuerySchema.parse(params)
+        : undefined;
+      const encodedParams = validatedParams
+        ? {
+            ...validatedParams,
+            // Convert boolean to 0/1
+            ...(validatedParams.is_public !== undefined && {
+              is_public: validatedParams.is_public ? "1" : "0",
+            }),
+            // include is already a string, no need for conversion
+          }
+        : undefined;
+
       const query = encodedParams ? this.encodeQueryParams(encodedParams) : "";
-      const response = await this.performRequest<RedmineApiResponse<RedmineProject>>(
-        `projects.json${query ? `?${query}` : ""}`
-      );
+      const response = await this.performRequest<
+        RedmineApiResponse<RedmineProject>
+      >(`projects.json${query ? `?${query}` : ""}`);
       return response;
     } catch (error) {
       if (error instanceof ZodError) {
@@ -39,16 +45,20 @@ export class ProjectsClient extends BaseClient {
 
   async getProject(
     idOrIdentifier: number | string,
-    params?: Pick<ProjectQueryParams, "include">
+    params?: Pick<ProjectQueryParams, "include">,
   ): Promise<{ project: RedmineProject }> {
     try {
-      const validatedParams = params ? ProjectQuerySchema.pick({
-        include: true
-      }).parse(params) : undefined;
+      const validatedParams = params
+        ? ProjectQuerySchema.pick({
+            include: true,
+          }).parse(params)
+        : undefined;
 
-      const query = validatedParams ? this.encodeQueryParams(validatedParams) : "";
+      const query = validatedParams
+        ? this.encodeQueryParams(validatedParams)
+        : "";
       const response = await this.performRequest<{ project: RedmineProject }>(
-        `projects/${idOrIdentifier}.json${query ? `?${query}` : ""}`
+        `projects/${idOrIdentifier}.json${query ? `?${query}` : ""}`,
       );
       return {
         project: RedmineProjectSchema.parse(response.project),
@@ -61,13 +71,15 @@ export class ProjectsClient extends BaseClient {
     }
   }
 
-  async createProject(project: RedmineProjectCreate): Promise<{ project: RedmineProject }> {
+  async createProject(
+    project: RedmineProjectCreate,
+  ): Promise<{ project: RedmineProject }> {
     const response = await this.performRequest<{ project: RedmineProject }>(
       "projects.json",
       {
         method: "POST",
         body: JSON.stringify({ project }),
-      }
+      },
     );
     return {
       project: RedmineProjectSchema.parse(response.project),
@@ -76,14 +88,14 @@ export class ProjectsClient extends BaseClient {
 
   async updateProject(
     idOrIdentifier: number | string,
-    project: Partial<RedmineProjectCreate>
+    project: Partial<RedmineProjectCreate>,
   ): Promise<{ project: RedmineProject }> {
     const response = await this.performRequest<{ project: RedmineProject }>(
       `projects/${idOrIdentifier}.json`,
       {
         method: "PUT",
         body: JSON.stringify({ project }),
-      }
+      },
     );
     return {
       project: RedmineProjectSchema.parse(response.project),
@@ -91,29 +103,20 @@ export class ProjectsClient extends BaseClient {
   }
 
   async archiveProject(idOrIdentifier: number | string): Promise<void> {
-    await this.performRequest(
-      `projects/${idOrIdentifier}/archive.json`,
-      {
-        method: "PUT",
-      }
-    );
+    await this.performRequest(`projects/${idOrIdentifier}/archive.json`, {
+      method: "PUT",
+    });
   }
 
   async unarchiveProject(idOrIdentifier: number | string): Promise<void> {
-    await this.performRequest(
-      `projects/${idOrIdentifier}/unarchive.json`,
-      {
-        method: "PUT",
-      }
-    );
+    await this.performRequest(`projects/${idOrIdentifier}/unarchive.json`, {
+      method: "PUT",
+    });
   }
 
   async deleteProject(idOrIdentifier: number | string): Promise<void> {
-    await this.performRequest(
-      `projects/${idOrIdentifier}.json`,
-      {
-        method: "DELETE",
-      }
-    );
+    await this.performRequest(`projects/${idOrIdentifier}.json`, {
+      method: "DELETE",
+    });
   }
 }

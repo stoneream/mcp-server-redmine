@@ -1,6 +1,6 @@
-import { jest, /*expect,*/ describe, it, beforeEach } from '@jest/globals';
-import type { Mock } from 'jest-mock';
-import { UsersClient } from '../../../client/users.js';
+import { jest, /*expect,*/ describe, it, beforeEach } from "@jest/globals";
+import type { Mock } from "jest-mock";
+import { UsersClient } from "../../../client/users.js";
 // import { mockResponse, mockErrorResponse } from '../../helpers/mocks.js'; // Unused
 // import * as fixtures from '../../helpers/fixtures.js'; // Unused
 // import config from '../../../config.js'; // Unused
@@ -14,7 +14,6 @@ describe("Users API (DELETE)", () => {
   // const userId = fixtures.singleUserResponse.user.id; // Unused
 
   beforeEach(() => {
-     
     client = new UsersClient(); // Assigning client here for consistency
     mockFetch = jest.spyOn(global, "fetch") as Mock;
     mockFetch.mockReset();

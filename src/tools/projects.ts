@@ -19,7 +19,8 @@ export const PROJECT_LIST_TOOL: Tool = {
           "- categories: list project categories\n" +
           "- modules: list project modules. Since 2.6.0\n" +
           "- time tracking: list time activities. Since 3.4.0",
-        pattern: "^(trackers|issue_categories|enabled_modules|time_entry_activities|issue_custom_fields)(,(trackers|issue_categories|enabled_modules|time_entry_activities|issue_custom_fields))*$"
+        pattern:
+          "^(trackers|issue_categories|enabled_modules|time_entry_activities|issue_custom_fields)(,(trackers|issue_categories|enabled_modules|time_entry_activities|issue_custom_fields))*$",
       },
       status: {
         type: "string",
@@ -28,23 +29,23 @@ export const PROJECT_LIST_TOOL: Tool = {
           "- 1: active projects. Default\n" +
           "- 5: archived projects\n" +
           "- 9: closed projects",
-        enum: ["1", "5", "9"]
+        enum: ["1", "5", "9"],
       },
       limit: {
         type: "number",
         description: "Maximum projects to return, from 1 to 100",
         minimum: 1,
         maximum: 100,
-        default: 25
+        default: 25,
       },
       offset: {
         type: "number",
         description: "Number of projects to skip",
         minimum: 0,
-        default: 0
+        default: 0,
       },
-    }
-  }
+    },
+  },
 };
 
 // Show project tool
@@ -60,7 +61,7 @@ export const PROJECT_SHOW_TOOL: Tool = {
     properties: {
       id: {
         type: "string",
-        description: "Project ID as number or project key as text"
+        description: "Project ID as number or project key as text",
       },
       include: {
         type: "string",
@@ -70,11 +71,12 @@ export const PROJECT_SHOW_TOOL: Tool = {
           "- categories: list project categories\n" +
           "- modules: list project modules. Since 2.6.0\n" +
           "- time tracking: list time activities. Since 3.4.0",
-        pattern: "^(trackers|issue_categories|enabled_modules|time_entry_activities|issue_custom_fields)(,(trackers|issue_categories|enabled_modules|time_entry_activities|issue_custom_fields))*$"
-      }
+        pattern:
+          "^(trackers|issue_categories|enabled_modules|time_entry_activities|issue_custom_fields)(,(trackers|issue_categories|enabled_modules|time_entry_activities|issue_custom_fields))*$",
+      },
     },
-    required: ["id"]
-  }
+    required: ["id"],
+  },
 };
 
 // Create project tool
@@ -90,41 +92,41 @@ export const PROJECT_CREATE_TOOL: Tool = {
     properties: {
       name: {
         type: "string",
-        description: "Name of the project"
+        description: "Name of the project",
       },
       identifier: {
         type: "string",
         description: "Project key for URLs. Start with letter or number",
-        pattern: "^[a-z0-9][a-z0-9_-]*$"
+        pattern: "^[a-z0-9][a-z0-9_-]*$",
       },
       description: {
         type: "string",
-        description: "Project description"
+        description: "Project description",
       },
       homepage: {
         type: "string",
-        description: "Project website URL"
+        description: "Project website URL",
       },
       is_public: {
         type: "boolean",
         description: "Set true to make project public",
-        default: true
+        default: true,
       },
       parent_id: {
         type: "number",
-        description: "Create as subproject under this ID"
+        description: "Create as subproject under this ID",
       },
       inherit_members: {
         type: "boolean",
         description: "Set true to inherit parent members",
-        default: false
+        default: false,
       },
       tracker_ids: {
         type: "array",
         description: "List of enabled tracker IDs",
         items: {
-          type: "number"
-        }
+          type: "number",
+        },
       },
       enabled_module_names: {
         type: "array",
@@ -141,13 +143,13 @@ export const PROJECT_CREATE_TOOL: Tool = {
             "news",
             "repository",
             "time_tracking",
-            "wiki"
-          ]
-        }
-      }
+            "wiki",
+          ],
+        },
+      },
     },
-    required: ["name", "identifier"]
-  }
+    required: ["name", "identifier"],
+  },
 };
 
 // Update project tool
@@ -163,43 +165,43 @@ export const PROJECT_UPDATE_TOOL: Tool = {
     properties: {
       id: {
         type: "string",
-        description: "Project ID as number or key as text"
+        description: "Project ID as number or key as text",
       },
       name: {
         type: "string",
-        description: "New project name"
+        description: "New project name",
       },
       identifier: {
         type: "string",
         description: "New project key for URLs. Start with letter or number",
-        pattern: "^[a-z0-9][a-z0-9_-]*$"
+        pattern: "^[a-z0-9][a-z0-9_-]*$",
       },
       description: {
         type: "string",
-        description: "New project description"
+        description: "New project description",
       },
       homepage: {
         type: "string",
-        description: "New project website URL"
+        description: "New project website URL",
       },
       is_public: {
         type: "boolean",
-        description: "Change project visibility"
+        description: "Change project visibility",
       },
       parent_id: {
         type: "number",
-        description: "Move under new parent ID"
+        description: "Move under new parent ID",
       },
       inherit_members: {
         type: "boolean",
-        description: "Change member inheritance setting"
+        description: "Change member inheritance setting",
       },
       tracker_ids: {
         type: "array",
         description: "New list of enabled tracker IDs",
         items: {
-          type: "number"
-        }
+          type: "number",
+        },
       },
       enabled_module_names: {
         type: "array",
@@ -216,13 +218,13 @@ export const PROJECT_UPDATE_TOOL: Tool = {
             "news",
             "repository",
             "time_tracking",
-            "wiki"
-          ]
-        }
-      }
+            "wiki",
+          ],
+        },
+      },
     },
-    required: ["id"]
-  }
+    required: ["id"],
+  },
 };
 
 // Archive project tool
@@ -237,11 +239,11 @@ export const PROJECT_ARCHIVE_TOOL: Tool = {
     properties: {
       id: {
         type: "string",
-        description: "Project ID as number or key as text"
-      }
+        description: "Project ID as number or key as text",
+      },
     },
-    required: ["id"]
-  }
+    required: ["id"],
+  },
 };
 
 // Unarchive project tool
@@ -256,11 +258,11 @@ export const PROJECT_UNARCHIVE_TOOL: Tool = {
     properties: {
       id: {
         type: "string",
-        description: "Project ID as number or key as text"
-      }
+        description: "Project ID as number or key as text",
+      },
     },
-    required: ["id"]
-  }
+    required: ["id"],
+  },
 };
 
 // Delete project tool
@@ -276,23 +278,24 @@ export const PROJECT_DELETE_TOOL: Tool = {
     properties: {
       id: {
         type: "string",
-        description: "Project ID as number or key as text"
-      }
+        description: "Project ID as number or key as text",
+      },
     },
-    required: ["id"]
-  }
+    required: ["id"],
+  },
 };
 
 // Add the new tool definition here
 export const PROJECT_LIST_STATUSES_TOOL: Tool = {
   name: "list_project_statuses",
-  description: "指定されたRedmineプロジェクトの特定のトラッカーで利用可能なIssueステータスの一覧を取得",
+  description:
+    "指定されたRedmineプロジェクトの特定のトラッカーで利用可能なIssueステータスの一覧を取得",
   inputSchema: {
     type: "object",
     properties: {
       project_id: { type: "number" },
-      tracker_id: { type: "number" }
+      tracker_id: { type: "number" },
     },
-    required: ["project_id", "tracker_id"]
-  }
+    required: ["project_id", "tracker_id"],
+  },
 };

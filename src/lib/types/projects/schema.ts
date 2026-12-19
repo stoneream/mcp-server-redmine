@@ -35,8 +35,12 @@ export const ProjectQuerySchema = z.object({
       (value) =>
         value
           .split(",")
-          .every((item) => validIncludeValues.includes(item as typeof validIncludeValues[number])), // Corrected 'any'
-      "Invalid include value. Must be comma-separated list of: trackers, issue_categories, enabled_modules, time_entry_activities, issue_custom_fields"
+          .every((item) =>
+            validIncludeValues.includes(
+              item as (typeof validIncludeValues)[number],
+            ),
+          ), // Corrected 'any'
+      "Invalid include value. Must be comma-separated list of: trackers, issue_categories, enabled_modules, time_entry_activities, issue_custom_fields",
     )
     .optional(),
 });
@@ -52,7 +56,7 @@ export const RedmineProjectSchema = z.object({
     z.object({
       id: z.number(),
       name: z.string(),
-    })
+    }),
   ),
   created_on: z.string(),
   updated_on: z.string(),
@@ -64,7 +68,7 @@ export const RedmineProjectSchema = z.object({
       z.object({
         id: z.number(),
         name: z.string(),
-      })
+      }),
     )
     .optional(),
   issue_categories: z
@@ -72,7 +76,7 @@ export const RedmineProjectSchema = z.object({
       z.object({
         id: z.number(),
         name: z.string(),
-      })
+      }),
     )
     .optional(),
   time_entry_activities: z
@@ -82,7 +86,7 @@ export const RedmineProjectSchema = z.object({
         name: z.string(),
         is_default: z.boolean().optional(),
         active: z.boolean().optional(),
-      })
+      }),
     )
     .optional(),
   custom_fields: z // Assuming this is part of 'include' for project details
@@ -91,20 +95,22 @@ export const RedmineProjectSchema = z.object({
         id: z.number(),
         name: z.string(),
         value: z.union([z.string(), z.array(z.string())]), // Value can be complex
-      })
+      }),
     )
     .optional(),
-  default_version: z.optional( // For default target version
+  default_version: z.optional(
+    // For default target version
     z.object({
       id: z.number(),
       name: z.string(),
-    })
+    }),
   ),
-  default_assignee: z.optional( // For default assignee
-     z.object({
+  default_assignee: z.optional(
+    // For default assignee
+    z.object({
       id: z.number(),
       name: z.string(),
-    })
+    }),
   ),
 });
 

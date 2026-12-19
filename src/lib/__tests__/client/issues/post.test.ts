@@ -1,6 +1,6 @@
-import { jest, /*expect,*/ describe, it, beforeEach } from '@jest/globals';
-import type { Mock } from 'jest-mock';
-import { IssuesClient } from '../../../client/issues.js';
+import { jest, /*expect,*/ describe, it, beforeEach } from "@jest/globals";
+import type { Mock } from "jest-mock";
+import { IssuesClient } from "../../../client/issues.js";
 // import { mockResponse, mockErrorResponse } from '../../helpers/mocks.js'; // Unused
 // import * as fixtures from '../../helpers/fixtures.js'; // Unused
 // import config from '../../../config.js'; // Unused
@@ -14,7 +14,6 @@ describe("Issues API (POST)", () => {
   let mockFetch: Mock;
 
   beforeEach(() => {
-     
     client = new IssuesClient();
     mockFetch = jest.spyOn(global, "fetch") as Mock;
     mockFetch.mockReset();

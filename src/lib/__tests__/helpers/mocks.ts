@@ -1,11 +1,14 @@
 /**
  * Create a mock success response
  */
-export function mockResponse<T = unknown>(body: T, init?: ResponseInit): Promise<Response> {
+export function mockResponse<T = unknown>(
+  body: T,
+  init?: ResponseInit,
+): Promise<Response> {
   const response = new Response(JSON.stringify(body), {
     status: 200,
     headers: { "Content-Type": "application/json" },
-    ...init
+    ...init,
   });
   return Promise.resolve(response);
 }
@@ -13,11 +16,14 @@ export function mockResponse<T = unknown>(body: T, init?: ResponseInit): Promise
 /**
  * Create a mock error response
  */
-export function mockErrorResponse(status: number, errors: string[]): Promise<Response> {
+export function mockErrorResponse(
+  status: number,
+  errors: string[],
+): Promise<Response> {
   const response = new Response(JSON.stringify({ errors }), {
     status,
     statusText: "Error",
-    headers: { "Content-Type": "application/json" }
+    headers: { "Content-Type": "application/json" },
   });
   return Promise.resolve(response);
 }

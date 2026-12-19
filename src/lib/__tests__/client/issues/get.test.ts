@@ -1,17 +1,17 @@
-import { jest, expect, describe, it, beforeEach } from '@jest/globals';
-import type { Mock } from 'jest-mock';
-import { IssuesClient } from '../../../client/issues.js';
-import { mockResponse, mockErrorResponse } from '../../helpers/mocks.js';
-import * as fixtures from '../../helpers/fixtures.js';
-import config from '../../../config.js';
-import { RedmineApiError } from '../../../client/base.js';
-import { IssueListParams } from '../../../types/index.js';
-import { parseUrl } from '../../helpers/url.js';
+import { jest, expect, describe, it, beforeEach } from "@jest/globals";
+import type { Mock } from "jest-mock";
+import { IssuesClient } from "../../../client/issues.js";
+import { mockResponse, mockErrorResponse } from "../../helpers/mocks.js";
+import * as fixtures from "../../helpers/fixtures.js";
+import config from "../../../config.js";
+import { RedmineApiError } from "../../../client/base.js";
+import { IssueListParams } from "../../../types/index.js";
+import { parseUrl } from "../../helpers/url.js";
 
 // Default pagination parameters
 const DEFAULT_PAGINATION = {
   offset: "0",
-  limit: "25"
+  limit: "25",
 };
 
 describe("Issues API (GET)", () => {
@@ -28,7 +28,7 @@ describe("Issues API (GET)", () => {
     it("fetches issues without parameters", async () => {
       // Arrange
       mockFetch.mockImplementationOnce(async () =>
-        mockResponse(fixtures.issueListResponse)
+        mockResponse(fixtures.issueListResponse),
       );
 
       // Act
@@ -36,7 +36,10 @@ describe("Issues API (GET)", () => {
 
       // Assert
       // const expectedUrl = new URL("/issues.json", config.redmine.host); // Unused
-      const [actualUrl, options] = mockFetch.mock.calls[0] as [string, RequestInit];
+      const [actualUrl, options] = mockFetch.mock.calls[0] as [
+        string,
+        RequestInit,
+      ];
       const { params } = parseUrl(actualUrl);
       expect(params).toEqual(DEFAULT_PAGINATION);
       expect(options).toMatchObject({
@@ -55,10 +58,10 @@ describe("Issues API (GET)", () => {
         const params: IssueListParams = {
           project_id: 1,
           status_id: "open",
-          sort: "updated_on:desc"
+          sort: "updated_on:desc",
         };
         mockFetch.mockImplementationOnce(async () =>
-          mockResponse(fixtures.issueListResponse)
+          mockResponse(fixtures.issueListResponse),
         );
 
         // Act
@@ -72,7 +75,7 @@ describe("Issues API (GET)", () => {
           ...DEFAULT_PAGINATION,
           project_id: "1",
           status_id: "open",
-          sort: "updated_on:desc"
+          sort: "updated_on:desc",
         });
       });
 
@@ -80,10 +83,10 @@ describe("Issues API (GET)", () => {
         // Arrange
         const params: IssueListParams = {
           assigned_to_id: "me",
-          status_id: "*"  // all statuses
+          status_id: "*", // all statuses
         };
         mockFetch.mockImplementationOnce(async () =>
-          mockResponse(fixtures.issueListResponse)
+          mockResponse(fixtures.issueListResponse),
         );
 
         // Act
@@ -96,7 +99,7 @@ describe("Issues API (GET)", () => {
         expect(actualParams).toEqual({
           ...DEFAULT_PAGINATION,
           assigned_to_id: "me",
-          status_id: "*"
+          status_id: "*",
         });
       });
 
@@ -104,10 +107,10 @@ describe("Issues API (GET)", () => {
         // Arrange
         const params: IssueListParams = {
           cf_1: "custom_value",
-          project_id: 1
+          project_id: 1,
         };
         mockFetch.mockImplementationOnce(async () =>
-          mockResponse(fixtures.issueListResponse)
+          mockResponse(fixtures.issueListResponse),
         );
 
         // Act
@@ -120,7 +123,7 @@ describe("Issues API (GET)", () => {
         expect(actualParams).toEqual({
           ...DEFAULT_PAGINATION,
           cf_1: "custom_value",
-          project_id: "1"
+          project_id: "1",
         });
       });
 
@@ -128,10 +131,10 @@ describe("Issues API (GET)", () => {
         // Arrange
         const params: IssueListParams = {
           offset: 25,
-          limit: 50
+          limit: 50,
         };
         mockFetch.mockImplementationOnce(async () =>
-          mockResponse(fixtures.issueListResponse)
+          mockResponse(fixtures.issueListResponse),
         );
 
         // Act
@@ -143,7 +146,7 @@ describe("Issues API (GET)", () => {
         const { params: actualParams } = parseUrl(url);
         expect(actualParams).toEqual({
           offset: "25",
-          limit: "50"
+          limit: "50",
         });
       });
     });
@@ -151,11 +154,16 @@ describe("Issues API (GET)", () => {
     it("handles error", async () => {
       // Arrange
       mockFetch.mockImplementationOnce(async () =>
-        mockErrorResponse(400, ["Invalid query parameters"])
+        mockErrorResponse(400, ["Invalid query parameters"]),
       );
 
       // Act & Assert
-      await expect(client.getIssues({ invalid_param: "value" } as Record<string, unknown> as IssueListParams)) // Used unknown to bypass type checking for test
+      await expect(
+        client.getIssues({ invalid_param: "value" } as Record<
+          string,
+          unknown
+        > as IssueListParams),
+      ) // Used unknown to bypass type checking for test
         .rejects.toThrow(RedmineApiError);
     });
   });
@@ -166,7 +174,7 @@ describe("Issues API (GET)", () => {
     it("fetches a single issue", async () => {
       // Arrange
       mockFetch.mockImplementationOnce(async () =>
-        mockResponse(fixtures.singleIssueResponse)
+        mockResponse(fixtures.singleIssueResponse),
       );
 
       // Act
@@ -185,7 +193,7 @@ describe("Issues API (GET)", () => {
             Accept: "application/json",
             "X-Redmine-API-Key": config.redmine.apiKey,
           }),
-        })
+        }),
       );
       expect(result).toEqual(fixtures.singleIssueResponse);
     });
@@ -193,7 +201,7 @@ describe("Issues API (GET)", () => {
     it("handles error", async () => {
       // Arrange
       mockFetch.mockImplementationOnce(async () =>
-        mockErrorResponse(404, ["Issue not found"])
+        mockErrorResponse(404, ["Issue not found"]),
       );
 
       // Act & Assert
