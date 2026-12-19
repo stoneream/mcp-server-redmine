@@ -83,9 +83,6 @@ Then configure Claude to start the built file with `node`:
   - `REDMINE_HOST`: Redmine server URL
   - `REDMINE_API_KEY`: Your Redmine API key
 
-> [!WARNING]
-> Do not start this server with `npx mcp-server-redmine`. This repository is not published to npm, and the unscoped name `mcp-server-redmine` on the npm registry belongs to an unrelated package. If `npx` cannot resolve the name locally (for example, a wrong `--prefix` path), it downloads and runs that package with your `REDMINE_API_KEY` in its environment.
-
 ## Setup
 
 ### Getting an API Key

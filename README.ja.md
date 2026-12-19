@@ -83,9 +83,6 @@ pnpm build
   - `REDMINE_HOST`: Redmine サーバーの URL
   - `REDMINE_API_KEY`: Redmine で取得した API キー
 
-> [!WARNING]
-> `npx mcp-server-redmine` でこのサーバーを起動しないでください。このリポジトリは npm に公開していません。npm レジストリ上のスコープなしの `mcp-server-redmine` は無関係のパッケージです。`npx` がローカルで名前を解決できない場合（`--prefix` のパスの誤りなど）、そのパッケージを取得し、`REDMINE_API_KEY` を環境変数に持たせたまま実行します。
-
 ## セットアップ
 
 ### API キーの取得
