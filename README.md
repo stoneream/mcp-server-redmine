@@ -2,8 +2,6 @@
 
 This is a Model Context Protocol (MCP) server implementation for Redmine. It integrates with Redmine's REST API to provide ticket and project information to LLMs.
 
-<a href="https://glama.ai/mcp/servers/55eg9u36cg"><img width="380" height="200" src="https://glama.ai/mcp/servers/55eg9u36cg/badge" alt="Redmine Server MCP server" /></a>
-
 ## Features
 
 Supports stable resources from Redmine REST API:
@@ -110,8 +108,6 @@ pnpm test
 For data safety, only GET operations are included in tests.
 
 ### Inspector Testing
-
-Use [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector) to verify functionality.
 
 Use [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector) to verify functionality.
 
