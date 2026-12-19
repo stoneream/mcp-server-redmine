@@ -139,7 +139,7 @@ pnpm dlx @modelcontextprotocol/inspector dist/index.js
 
 ### 必要な環境
 
-- Node.js 18 以上
+- Node.js 22 以上
 - pnpm 10 以上（`corepack enable` で `package.json` に固定されたバージョンを利用できます）
 
 ### 使用ライブラリ

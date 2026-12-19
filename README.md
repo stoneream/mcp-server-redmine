@@ -333,7 +333,7 @@ Available information varies based on user permission levels. For details, see [
 
 ### Requirements
 
-- Node.js 18 or higher
+- Node.js 22 or higher
 - pnpm 10 or higher (run `corepack enable` to use the version pinned in `package.json`)
 
 ### Libraries

@@ -15,7 +15,7 @@
     "url": "git+https://github.com/yonaka15/mcp-server-redmine.git"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "packageManager": "pnpm@10.28.0",
   "files": [
