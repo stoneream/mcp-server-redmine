@@ -1,6 +1,6 @@
-import { jest, /*expect,*/ describe, it, beforeEach } from '@jest/globals';
-import type { Mock } from 'jest-mock';
-import { IssuesClient } from '../../../client/issues.js';
+import { jest, /*expect,*/ describe, it, beforeEach } from "@jest/globals";
+import type { Mock } from "jest-mock";
+import { IssuesClient } from "../../../client/issues.js";
 // import { mockResponse, mockErrorResponse } from '../../helpers/mocks.js'; // Unused
 // import * as fixtures from '../../helpers/fixtures.js'; // Unused
 // import config from '../../../config.js'; // Unused
@@ -11,11 +11,10 @@ describe("Issues API (DELETE)", () => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   let client: IssuesClient;
   let mockFetch: Mock;
-   
+
   // const issueId = fixtures.singleIssueResponse.issue.id; // Unused
 
   beforeEach(() => {
-     
     client = new IssuesClient(); // client is assigned but never used in the current test structure
     mockFetch = jest.spyOn(global, "fetch") as Mock;
     mockFetch.mockReset();
@@ -31,7 +30,7 @@ describe("Issues API (DELETE)", () => {
       // - ヘッダー内容（例：X-Request-Idなど特定のIDが返るか）
       // - ボディが空であること
       // - エラーハンドリング（例：存在しないIDを削除しようとした場合など）
-      // 
+      //
       // 以下にテストの雛形を示すが、実行は推奨しない。
       // 実際のテストではモックサーバーで挙動を定義し、APIコール結果を確認することが望ましい。
     });

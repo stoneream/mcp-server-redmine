@@ -125,6 +125,7 @@ pnpm dlx @modelcontextprotocol/inspector dist/index.js
 ```
 
 #### CLI Mode
+
 #### CLI Testing Commands
 
 Here are practical examples for testing the Redmine MCP Server using CLI mode.

@@ -76,7 +76,8 @@ export const ISSUE_LIST_TOOL: Tool = {
       created_on: {
         type: "string",
         description: "Filter by creation date like >=2024-01-01",
-        pattern: "^(>=|<=|><)?\\d{4}-\\d{2}-\\d{2}(\\\\|\\d{4}-\\d{2}-\\d{2})?$",
+        pattern:
+          "^(>=|<=|><)?\\d{4}-\\d{2}-\\d{2}(\\\\|\\d{4}-\\d{2}-\\d{2})?$",
       },
       updated_on: {
         type: "string",
@@ -156,7 +157,8 @@ export const ISSUE_CREATE_TOOL: Tool = {
             },
             value: {
               type: "string",
-              description: "Value or list of values for the field as JSON string",
+              description:
+                "Value or list of values for the field as JSON string",
             },
           },
           required: ["id", "value"],
@@ -259,7 +261,8 @@ export const ISSUE_UPDATE_TOOL: Tool = {
             },
             value: {
               type: "string",
-              description: "New value or list of values for the field as JSON string",
+              description:
+                "New value or list of values for the field as JSON string",
             },
           },
           required: ["id", "value"],

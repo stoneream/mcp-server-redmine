@@ -23,12 +23,12 @@ export class IssuesClient extends BaseClient {
    * @throws Error if include parameter is invalid
    */
   async getIssues(
-    params?: IssueListParams
+    params?: IssueListParams,
   ): Promise<RedmineApiResponse<RedmineIssue>> {
     // Validate include parameter
     if (params?.include && !validateListIssueIncludes(params.include)) {
       throw new Error(
-        "Invalid include parameter for issue list. Valid values are: attachments, relations"
+        "Invalid include parameter for issue list. Valid values are: attachments, relations",
       );
     }
 
@@ -49,7 +49,7 @@ export class IssuesClient extends BaseClient {
 
     const query = this.encodeQueryParams(validatedParams);
     return await this.performRequest<RedmineApiResponse<RedmineIssue>>(
-      `issues.json${query ? `?${query}` : ""}`
+      `issues.json${query ? `?${query}` : ""}`,
     );
   }
 
@@ -63,18 +63,18 @@ export class IssuesClient extends BaseClient {
    */
   async getIssue(
     id: number,
-    params?: IssueShowParams
+    params?: IssueShowParams,
   ): Promise<{ issue: RedmineIssue }> {
     // Validate include parameter
     if (params?.include && !validateShowIssueIncludes(params.include)) {
       throw new Error(
-        "Invalid include parameter for single issue. Valid values are: children, attachments, relations, changesets, journals, watchers, allowed_statuses"
+        "Invalid include parameter for single issue. Valid values are: children, attachments, relations, changesets, journals, watchers, allowed_statuses",
       );
     }
 
     const query = params ? this.encodeQueryParams(params) : "";
     const response = await this.performRequest<{ issue: RedmineIssue }>(
-      `issues/${id}.json${query ? `?${query}` : ""}`
+      `issues/${id}.json${query ? `?${query}` : ""}`,
     );
     return {
       issue: RedmineIssueSchema.parse(response.issue),
@@ -88,14 +88,14 @@ export class IssuesClient extends BaseClient {
    * @returns Promise with created issue
    */
   async createIssue(
-    issue: RedmineIssueCreate
+    issue: RedmineIssueCreate,
   ): Promise<{ issue: RedmineIssue }> {
     const response = await this.performRequest<{ issue: RedmineIssue }>(
       "issues.json",
       {
         method: "POST",
         body: JSON.stringify({ issue }),
-      }
+      },
     );
     return {
       issue: RedmineIssueSchema.parse(response.issue),
@@ -111,14 +111,14 @@ export class IssuesClient extends BaseClient {
    */
   async updateIssue(
     id: number,
-    issue: RedmineIssueUpdate
+    issue: RedmineIssueUpdate,
   ): Promise<{ issue: RedmineIssue }> {
     const response = await this.performRequest<{ issue: RedmineIssue }>(
       `issues/${id}.json`,
       {
         method: "PUT",
         body: JSON.stringify({ issue }),
-      }
+      },
     );
     return {
       issue: RedmineIssueSchema.parse(response.issue),
@@ -166,4 +166,3 @@ export class IssuesClient extends BaseClient {
     });
   }
 }
-

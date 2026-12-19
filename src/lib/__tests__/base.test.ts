@@ -1,10 +1,18 @@
-import { jest, expect, describe, it, beforeEach, afterEach } from '@jest/globals';
-import { BaseClient } from '../client/base.js';
-import { mockResponse, mockErrorResponse } from './helpers/mocks.js';
-import type { Mock } from 'jest-mock';
+import {
+  jest,
+  expect,
+  describe,
+  it,
+  beforeEach,
+  afterEach,
+} from "@jest/globals";
+import { BaseClient } from "../client/base.js";
+import { mockResponse, mockErrorResponse } from "./helpers/mocks.js";
+import type { Mock } from "jest-mock";
 
 // Define a more specific type for query parameter values
-type QueryParamValue = string | number | boolean | (string | number | boolean)[] | undefined | null;
+type QueryParamValue =
+  string | number | boolean | (string | number | boolean)[] | undefined | null;
 
 // テスト用のprotectedメソッドにアクセス可能な派生クラス
 class TestClient extends BaseClient {
@@ -17,90 +25,98 @@ class TestClient extends BaseClient {
   }
 }
 
-describe('BaseClient', () => {
+describe("BaseClient", () => {
   let client: TestClient;
   let mockFetch: Mock;
 
   beforeEach(() => {
     client = new TestClient();
-    mockFetch = jest.spyOn(global, 'fetch') as Mock;
+    mockFetch = jest.spyOn(global, "fetch") as Mock;
   });
 
   afterEach(() => {
     mockFetch.mockReset();
   });
 
-  describe('performRequest', () => {
-    it('performs a successful GET request', async () => {
+  describe("performRequest", () => {
+    it("performs a successful GET request", async () => {
       // Arrange
-      const responseData = { data: 'test' };
-      mockFetch.mockImplementationOnce(() => Promise.resolve(mockResponse(responseData)));
+      const responseData = { data: "test" };
+      mockFetch.mockImplementationOnce(() =>
+        Promise.resolve(mockResponse(responseData)),
+      );
 
       // Act
-      const result = await client.testRequest<typeof responseData>('/test');
+      const result = await client.testRequest<typeof responseData>("/test");
 
       // Assert
       expect(result).toEqual(responseData);
       expect(mockFetch).toHaveBeenCalledWith(
-        expect.stringContaining('/test'),
+        expect.stringContaining("/test"),
         expect.objectContaining({
-          method: 'GET',
+          method: "GET",
           headers: expect.objectContaining({
-            'X-Redmine-API-Key': expect.any(String),
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          })
-        })
+            "X-Redmine-API-Key": expect.any(String),
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          }),
+        }),
       );
     });
 
-    it('handles API errors', async () => {
+    it("handles API errors", async () => {
       // Arrange
-      mockFetch.mockImplementationOnce(() => Promise.resolve(mockErrorResponse(404, ['Not found'])));
+      mockFetch.mockImplementationOnce(() =>
+        Promise.resolve(mockErrorResponse(404, ["Not found"])),
+      );
 
       // Act & Assert
-      await expect(client.testRequest('/test')).rejects.toThrow('Redmine API error');
+      await expect(client.testRequest("/test")).rejects.toThrow(
+        "Redmine API error",
+      );
     });
   });
 
-  describe('encodeQueryParams', () => {
-    it('encodes query parameters correctly', () => {
+  describe("encodeQueryParams", () => {
+    it("encodes query parameters correctly", () => {
       // Arrange
-      const params: Record<string, QueryParamValue> = { // Ensure params type matches
-        status_id: 'open',
+      const params: Record<string, QueryParamValue> = {
+        // Ensure params type matches
+        status_id: "open",
         assigned_to_id: 1,
-        include: ['attachments', 'journals']
+        include: ["attachments", "journals"],
       };
 
       // Act
       const encoded = client.testEncodeParams(params);
       const expectedParams = new URLSearchParams();
-      expectedParams.set('status_id', 'open');
-      expectedParams.set('assigned_to_id', '1');
-      expectedParams.set('include', 'attachments,journals');
+      expectedParams.set("status_id", "open");
+      expectedParams.set("assigned_to_id", "1");
+      expectedParams.set("include", "attachments,journals");
 
       // Assert
       expect(encoded).toBe(expectedParams.toString());
     });
 
-    it('handles empty parameters', () => {
+    it("handles empty parameters", () => {
       // Act & Assert
-      expect(client.testEncodeParams({})).toBe('');
+      expect(client.testEncodeParams({})).toBe("");
     });
 
-    it('handles null and undefined values', () => {
+    it("handles null and undefined values", () => {
       // Arrange
-      const params: Record<string, QueryParamValue> = { // Ensure params type matches
-        status_id: 'open',
+      const params: Record<string, QueryParamValue> = {
+        // Ensure params type matches
+        status_id: "open",
         assigned_to_id: undefined,
-        project_id: null
+        project_id: null,
       };
 
       // Act
       const encoded = client.testEncodeParams(params);
 
       // Assert
-      expect(encoded).toBe('status_id=open');
+      expect(encoded).toBe("status_id=open");
     });
   });
 });

@@ -5,7 +5,7 @@ export interface RedmineUser {
   firstname: string;
   lastname: string;
   created_on: string;
-  
+
   // Fields available based on permissions
   login?: string;
   mail?: string;
@@ -16,7 +16,7 @@ export interface RedmineUser {
   avatar_url?: string;
   updated_on?: string;
   admin?: boolean;
-  
+
   // Optional associations
   custom_fields?: Array<{
     id: number;

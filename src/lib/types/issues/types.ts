@@ -19,7 +19,7 @@ export interface IssueListParams {
   offset?: number;
   limit?: number;
   sort?: string;
-  include?: string; 
+  include?: string;
   issue_id?: number | string;
   project_id?: number | string;
   subproject_id?: string;
@@ -73,7 +73,8 @@ export interface RedmineIssue {
     id: number;
     name: string;
   };
-  parent?: { // Parent issue
+  parent?: {
+    // Parent issue
     id: number;
   };
   subject: string;
@@ -99,11 +100,11 @@ export interface RedmineIssue {
   is_private?: boolean;
   watcher_user_ids?: number[];
   relations?: {
-    id: number,
-    issue_id: number, // ID of the source issue
-    issue_to_id: number, // ID of the related issue
-    relation_type: string, // e.g. "relates", "duplicates", "blocks"
-    delay: number | null, // Delay in days for "precedes" and "follows" relations
+    id: number;
+    issue_id: number; // ID of the source issue
+    issue_to_id: number; // ID of the related issue
+    relation_type: string; // e.g. "relates", "duplicates", "blocks"
+    delay: number | null; // Delay in days for "precedes" and "follows" relations
   }[];
   journals?: {
     id: number;

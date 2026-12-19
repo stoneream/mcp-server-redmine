@@ -30,7 +30,7 @@ export const RedmineUserSchema = z.object({
         id: z.number(),
         name: z.string(),
         value: z.string(),
-      })
+      }),
     )
     .optional(),
   memberships: z
@@ -45,9 +45,9 @@ export const RedmineUserSchema = z.object({
           z.object({
             id: z.number(),
             name: z.string(),
-          })
+          }),
         ),
-      })
+      }),
     )
     .optional(),
   groups: z
@@ -55,7 +55,7 @@ export const RedmineUserSchema = z.object({
       z.object({
         id: z.number(),
         name: z.string(),
-      })
+      }),
     )
     .optional(),
 });

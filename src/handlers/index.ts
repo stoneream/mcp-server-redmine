@@ -9,7 +9,7 @@ import {
 import { redmineClient } from "../lib/client/index.js";
 import config from "../lib/config.js";
 import * as tools from "../tools/index.js";
-import { HandlerContext } from "./types.js"; 
+import { HandlerContext } from "./types.js";
 import { createIssuesHandlers } from "./issues.js";
 import { createProjectsHandlers } from "./projects.js";
 import { createTimeEntriesHandlers } from "./time_entries.js";
@@ -91,14 +91,21 @@ const server = new Server(
     capabilities: {
       tools: {},
     },
-  }
+  },
 );
 
 // Tools list handler
 server.setRequestHandler(ListToolsRequestSchema, async () => ({
   // Dynamically build the list of tools from the tools module at runtime
   // This ensures that any tool added to tools/index.ts is automatically included.
-  tools: Object.values(tools).filter(t => typeof t === 'object' && t !== null && 'name' in t && 'description' in t && 'inputSchema' in t) as Tool[],
+  tools: Object.values(tools).filter(
+    (t) =>
+      typeof t === "object" &&
+      t !== null &&
+      "name" in t &&
+      "description" in t &&
+      "inputSchema" in t,
+  ) as Tool[],
 }));
 
 // Tool execution handler

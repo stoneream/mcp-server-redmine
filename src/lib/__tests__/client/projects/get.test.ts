@@ -22,7 +22,7 @@ describe("Projects API (GET)", () => {
     it("fetches projects without parameters", async () => {
       // Arrange
       mockFetch.mockImplementationOnce(async () =>
-        mockResponse(fixtures.projectListResponse)
+        mockResponse(fixtures.projectListResponse),
       );
 
       // Act
@@ -38,7 +38,7 @@ describe("Projects API (GET)", () => {
             Accept: "application/json",
             "X-Redmine-API-Key": config.redmine.apiKey,
           }),
-        })
+        }),
       );
       expect(result).toEqual(fixtures.projectListResponse);
     });
@@ -50,7 +50,7 @@ describe("Projects API (GET)", () => {
           status: 1, // Active status
         };
         mockFetch.mockImplementationOnce(async () =>
-          mockResponse(fixtures.projectListResponse)
+          mockResponse(fixtures.projectListResponse),
         );
 
         // Act
@@ -70,7 +70,7 @@ describe("Projects API (GET)", () => {
           is_public: true,
         };
         mockFetch.mockImplementationOnce(async () =>
-          mockResponse(fixtures.projectListResponse)
+          mockResponse(fixtures.projectListResponse),
         );
 
         // Act
@@ -90,7 +90,7 @@ describe("Projects API (GET)", () => {
           name: "test project",
         };
         mockFetch.mockImplementationOnce(async () =>
-          mockResponse(fixtures.projectListResponse)
+          mockResponse(fixtures.projectListResponse),
         );
 
         // Act
@@ -113,7 +113,7 @@ describe("Projects API (GET)", () => {
           include: "trackers",
         };
         mockFetch.mockImplementationOnce(async () =>
-          mockResponse(fixtures.projectListResponse)
+          mockResponse(fixtures.projectListResponse),
         );
 
         // Act
@@ -136,7 +136,7 @@ describe("Projects API (GET)", () => {
           include: "trackers",
         };
         mockFetch.mockImplementationOnce(async () =>
-          mockResponse(fixtures.projectListResponse)
+          mockResponse(fixtures.projectListResponse),
         );
 
         // Act
@@ -156,7 +156,7 @@ describe("Projects API (GET)", () => {
           include: "trackers,issue_categories,enabled_modules",
         };
         mockFetch.mockImplementationOnce(async () =>
-          mockResponse(fixtures.projectListResponse)
+          mockResponse(fixtures.projectListResponse),
         );
 
         // Act
@@ -177,7 +177,7 @@ describe("Projects API (GET)", () => {
             "trackers,issue_categories,enabled_modules,time_entry_activities,issue_custom_fields",
         };
         mockFetch.mockImplementationOnce(async () =>
-          mockResponse(fixtures.projectListResponse)
+          mockResponse(fixtures.projectListResponse),
         );
 
         // Act
@@ -199,7 +199,7 @@ describe("Projects API (GET)", () => {
           limit: 50,
         };
         mockFetch.mockImplementationOnce(async () =>
-          mockResponse(fixtures.projectListResponse)
+          mockResponse(fixtures.projectListResponse),
         );
 
         // Act
@@ -219,12 +219,12 @@ describe("Projects API (GET)", () => {
       it("handles invalid status value", async () => {
         // Arrange
         mockFetch.mockImplementationOnce(async () =>
-          mockErrorResponse(400, ["Invalid status value"])
+          mockErrorResponse(400, ["Invalid status value"]),
         );
 
         // Act & Assert
         await expect(
-          client.getProjects({ status: 999 } as unknown as ProjectQueryParams)
+          client.getProjects({ status: 999 } as unknown as ProjectQueryParams),
         ).rejects.toThrow(RedmineApiError);
       });
 
@@ -234,19 +234,19 @@ describe("Projects API (GET)", () => {
           include: "invalid_module",
         };
         mockFetch.mockImplementationOnce(async () =>
-          mockErrorResponse(400, ["Invalid include value"])
+          mockErrorResponse(400, ["Invalid include value"]),
         );
 
         // Act & Assert
         await expect(client.getProjects(params)).rejects.toThrow(
-          RedmineApiError
+          RedmineApiError,
         );
       });
 
       it("handles server error", async () => {
         // Arrange
         mockFetch.mockImplementationOnce(async () =>
-          mockErrorResponse(500, ["Internal server error"])
+          mockErrorResponse(500, ["Internal server error"]),
         );
 
         // Act & Assert
@@ -256,7 +256,7 @@ describe("Projects API (GET)", () => {
       it("handles unauthorized access", async () => {
         // Arrange
         mockFetch.mockImplementationOnce(async () =>
-          mockErrorResponse(403, ["Unauthorized access"])
+          mockErrorResponse(403, ["Unauthorized access"]),
         );
 
         // Act & Assert
@@ -272,7 +272,7 @@ describe("Projects API (GET)", () => {
     it("fetches a single project by ID", async () => {
       // Arrange
       mockFetch.mockImplementationOnce(async () =>
-        mockResponse(fixtures.singleProjectResponse)
+        mockResponse(fixtures.singleProjectResponse),
       );
 
       // Act
@@ -281,7 +281,7 @@ describe("Projects API (GET)", () => {
       // Assert
       const expectedUrl = new URL(
         `/projects/${projectId}.json`,
-        config.redmine.host
+        config.redmine.host,
       );
       expect(mockFetch).toHaveBeenCalledWith(
         expectedUrl.toString(),
@@ -291,7 +291,7 @@ describe("Projects API (GET)", () => {
             Accept: "application/json",
             "X-Redmine-API-Key": config.redmine.apiKey,
           }),
-        })
+        }),
       );
       expect(result).toEqual(fixtures.singleProjectResponse);
     });
@@ -299,7 +299,7 @@ describe("Projects API (GET)", () => {
     it("fetches a single project by identifier", async () => {
       // Arrange
       mockFetch.mockImplementationOnce(async () =>
-        mockResponse(fixtures.singleProjectResponse)
+        mockResponse(fixtures.singleProjectResponse),
       );
 
       // Act
@@ -308,7 +308,7 @@ describe("Projects API (GET)", () => {
       // Assert
       const expectedUrl = new URL(
         `/projects/${projectIdentifier}.json`,
-        config.redmine.host
+        config.redmine.host,
       );
       expect(mockFetch).toHaveBeenCalledWith(
         expectedUrl.toString(),
@@ -318,7 +318,7 @@ describe("Projects API (GET)", () => {
             Accept: "application/json",
             "X-Redmine-API-Key": config.redmine.apiKey,
           }),
-        })
+        }),
       );
       expect(result).toEqual(fixtures.singleProjectResponse);
     });
@@ -328,7 +328,7 @@ describe("Projects API (GET)", () => {
         // Arrange
         const params = { include: "trackers" };
         mockFetch.mockImplementationOnce(async () =>
-          mockResponse(fixtures.singleProjectWithIncludesResponse)
+          mockResponse(fixtures.singleProjectWithIncludesResponse),
         );
 
         // Act
@@ -348,7 +348,7 @@ describe("Projects API (GET)", () => {
           include: "trackers,issue_categories,enabled_modules",
         };
         mockFetch.mockImplementationOnce(async () =>
-          mockResponse(fixtures.singleProjectWithIncludesResponse)
+          mockResponse(fixtures.singleProjectWithIncludesResponse),
         );
 
         // Act
@@ -369,7 +369,7 @@ describe("Projects API (GET)", () => {
             "trackers,issue_categories,enabled_modules,time_entry_activities,issue_custom_fields",
         };
         mockFetch.mockImplementationOnce(async () =>
-          mockResponse(fixtures.singleProjectWithIncludesResponse)
+          mockResponse(fixtures.singleProjectWithIncludesResponse),
         );
 
         // Act
@@ -389,19 +389,19 @@ describe("Projects API (GET)", () => {
       it("handles invalid ID format", async () => {
         // Arrange
         mockFetch.mockImplementationOnce(async () =>
-          mockErrorResponse(404, ["Project not found"])
+          mockErrorResponse(404, ["Project not found"]),
         );
 
         // Act & Assert
         await expect(client.getProject("invalid-id")).rejects.toThrow(
-          RedmineApiError
+          RedmineApiError,
         );
       });
 
       it("handles project not found", async () => {
         // Arrange
         mockFetch.mockImplementationOnce(async () =>
-          mockErrorResponse(404, ["Project not found"])
+          mockErrorResponse(404, ["Project not found"]),
         );
 
         // Act & Assert
@@ -411,24 +411,24 @@ describe("Projects API (GET)", () => {
       it("handles server error", async () => {
         // Arrange
         mockFetch.mockImplementationOnce(async () =>
-          mockErrorResponse(500, ["Internal server error"])
+          mockErrorResponse(500, ["Internal server error"]),
         );
 
         // Act & Assert
         await expect(client.getProject(projectId)).rejects.toThrow(
-          RedmineApiError
+          RedmineApiError,
         );
       });
 
       it("handles unauthorized access", async () => {
         // Arrange
         mockFetch.mockImplementationOnce(async () =>
-          mockErrorResponse(403, ["Unauthorized access"])
+          mockErrorResponse(403, ["Unauthorized access"]),
         );
 
         // Act & Assert
         await expect(client.getProject(projectId)).rejects.toThrow(
-          RedmineApiError
+          RedmineApiError,
         );
       });
     });

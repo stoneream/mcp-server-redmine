@@ -23,17 +23,21 @@ export class UsersClient extends BaseClient {
   async getUsers(params?: UserListParams): Promise<RedmineUsersResponse> {
     // Parameter validation
     const validatedParams = params ? UserQuerySchema.parse(params) : undefined;
-    const query = validatedParams ? this.encodeQueryParams(validatedParams) : "";
-    
+    const query = validatedParams
+      ? this.encodeQueryParams(validatedParams)
+      : "";
+
     const response = await this.performRequest<RedmineUsersResponse>(
-      `users.json${query ? `?${query}` : ""}`
+      `users.json${query ? `?${query}` : ""}`,
     );
 
     // Validate and ensure user data has IDs
-    const validUsers = response.users.map(user => {
+    const validUsers = response.users.map((user) => {
       const parsed = RedmineUserSchema.parse(user);
       if (!parsed.id) {
-        throw new Error(`Invalid user data: missing id for user ${parsed.login || 'unknown'}`);
+        throw new Error(
+          `Invalid user data: missing id for user ${parsed.login || "unknown"}`,
+        );
       }
       const validUser: RedmineUser = {
         id: parsed.id,
@@ -41,21 +45,23 @@ export class UsersClient extends BaseClient {
         lastname: parsed.lastname,
         created_on: parsed.created_on,
         status: parsed.status,
-        avatar_url: parsed.avatar_url || '',
+        avatar_url: parsed.avatar_url || "",
         ...(parsed.login && { login: parsed.login }),
         ...(parsed.mail && { mail: parsed.mail }),
         ...(parsed.last_login_on && { last_login_on: parsed.last_login_on }),
         ...(parsed.api_key && { api_key: parsed.api_key }),
         ...(parsed.updated_on && { updated_on: parsed.updated_on }),
         ...(parsed.admin && { admin: parsed.admin }),
-        ...(parsed.passwd_changed_on && { passwd_changed_on: parsed.passwd_changed_on }),
+        ...(parsed.passwd_changed_on && {
+          passwd_changed_on: parsed.passwd_changed_on,
+        }),
         ...(parsed.custom_fields && { custom_fields: parsed.custom_fields }),
         ...(parsed.memberships && { memberships: parsed.memberships }),
-        ...(parsed.groups && { groups: parsed.groups })
+        ...(parsed.groups && { groups: parsed.groups }),
       };
       return validUser;
     });
-    
+
     return {
       users: validUsers,
       total_count: response.total_count,
@@ -68,25 +74,34 @@ export class UsersClient extends BaseClient {
    * Get user details
    * Returns different information based on access rights
    */
-  async getUser(id: number | "current", params?: UserShowParams): Promise<RedmineUserResponse> {
+  async getUser(
+    id: number | "current",
+    params?: UserShowParams,
+  ): Promise<RedmineUserResponse> {
     // Validate include parameter
     if (params?.include && !validateUserIncludes(params.include)) {
       throw new Error(
-        "Invalid include parameter. Valid values are: memberships, groups"
+        "Invalid include parameter. Valid values are: memberships, groups",
       );
     }
 
-    const validatedParams = params ? UserShowParamsSchema.parse(params) : undefined;
-    const query = validatedParams ? this.encodeQueryParams(validatedParams) : "";
+    const validatedParams = params
+      ? UserShowParamsSchema.parse(params)
+      : undefined;
+    const query = validatedParams
+      ? this.encodeQueryParams(validatedParams)
+      : "";
 
     const response = await this.performRequest<RedmineUserResponse>(
-      `users/${id}.json${query ? `?${query}` : ""}`
+      `users/${id}.json${query ? `?${query}` : ""}`,
     );
 
     // Validate and ensure user data has ID
     const parsed = RedmineUserSchema.parse(response.user);
     if (!parsed.id) {
-      throw new Error(`Invalid user data: missing id for user ${parsed.login || 'unknown'}`);
+      throw new Error(
+        `Invalid user data: missing id for user ${parsed.login || "unknown"}`,
+      );
     }
 
     const validUser: RedmineUser = {
@@ -95,21 +110,23 @@ export class UsersClient extends BaseClient {
       lastname: parsed.lastname,
       created_on: parsed.created_on,
       status: parsed.status,
-      avatar_url: parsed.avatar_url || '',
+      avatar_url: parsed.avatar_url || "",
       ...(parsed.login && { login: parsed.login }),
       ...(parsed.mail && { mail: parsed.mail }),
       ...(parsed.last_login_on && { last_login_on: parsed.last_login_on }),
       ...(parsed.api_key && { api_key: parsed.api_key }),
       ...(parsed.updated_on && { updated_on: parsed.updated_on }),
       ...(parsed.admin && { admin: parsed.admin }),
-      ...(parsed.passwd_changed_on && { passwd_changed_on: parsed.passwd_changed_on }),
+      ...(parsed.passwd_changed_on && {
+        passwd_changed_on: parsed.passwd_changed_on,
+      }),
       ...(parsed.custom_fields && { custom_fields: parsed.custom_fields }),
       ...(parsed.memberships && { memberships: parsed.memberships }),
-      ...(parsed.groups && { groups: parsed.groups })
+      ...(parsed.groups && { groups: parsed.groups }),
     };
 
     return {
-      user: validUser
+      user: validUser,
     };
   }
 
@@ -133,13 +150,15 @@ export class UsersClient extends BaseClient {
       {
         method: "POST",
         body: JSON.stringify({ user: data }),
-      }
+      },
     );
 
     // Validate and ensure user data has ID
     const parsed = RedmineUserSchema.parse(response.user);
     if (!parsed.id) {
-      throw new Error(`Invalid user data: missing id for user ${parsed.login || 'unknown'}`);
+      throw new Error(
+        `Invalid user data: missing id for user ${parsed.login || "unknown"}`,
+      );
     }
 
     const validUser: RedmineUser = {
@@ -148,21 +167,23 @@ export class UsersClient extends BaseClient {
       lastname: parsed.lastname,
       created_on: parsed.created_on,
       status: parsed.status,
-      avatar_url: parsed.avatar_url || '',
+      avatar_url: parsed.avatar_url || "",
       ...(parsed.login && { login: parsed.login }),
       ...(parsed.mail && { mail: parsed.mail }),
       ...(parsed.last_login_on && { last_login_on: parsed.last_login_on }),
       ...(parsed.api_key && { api_key: parsed.api_key }),
       ...(parsed.updated_on && { updated_on: parsed.updated_on }),
       ...(parsed.admin && { admin: parsed.admin }),
-      ...(parsed.passwd_changed_on && { passwd_changed_on: parsed.passwd_changed_on }),
+      ...(parsed.passwd_changed_on && {
+        passwd_changed_on: parsed.passwd_changed_on,
+      }),
       ...(parsed.custom_fields && { custom_fields: parsed.custom_fields }),
       ...(parsed.memberships && { memberships: parsed.memberships }),
-      ...(parsed.groups && { groups: parsed.groups })
+      ...(parsed.groups && { groups: parsed.groups }),
     };
 
     return {
-      user: validUser
+      user: validUser,
     };
   }
 
@@ -173,19 +194,24 @@ export class UsersClient extends BaseClient {
    * - 200 OK: Update successful
    * - 422 Unprocessable Entity: Validation error
    */
-  async updateUser(id: number, data: RedmineUserUpdate): Promise<RedmineUserResponse> {
+  async updateUser(
+    id: number,
+    data: RedmineUserUpdate,
+  ): Promise<RedmineUserResponse> {
     const response = await this.performRequest<RedmineUserResponse>(
       `users/${id}.json`,
       {
         method: "PUT",
         body: JSON.stringify({ user: data }),
-      }
+      },
     );
 
     // Validate and ensure user data has ID
     const parsed = RedmineUserSchema.parse(response.user);
     if (!parsed.id) {
-      throw new Error(`Invalid user data: missing id for user ${parsed.login || 'unknown'}`);
+      throw new Error(
+        `Invalid user data: missing id for user ${parsed.login || "unknown"}`,
+      );
     }
 
     const validUser: RedmineUser = {
@@ -194,21 +220,23 @@ export class UsersClient extends BaseClient {
       lastname: parsed.lastname,
       created_on: parsed.created_on,
       status: parsed.status,
-      avatar_url: parsed.avatar_url || '',
+      avatar_url: parsed.avatar_url || "",
       ...(parsed.login && { login: parsed.login }),
       ...(parsed.mail && { mail: parsed.mail }),
       ...(parsed.last_login_on && { last_login_on: parsed.last_login_on }),
       ...(parsed.api_key && { api_key: parsed.api_key }),
       ...(parsed.updated_on && { updated_on: parsed.updated_on }),
       ...(parsed.admin && { admin: parsed.admin }),
-      ...(parsed.passwd_changed_on && { passwd_changed_on: parsed.passwd_changed_on }),
+      ...(parsed.passwd_changed_on && {
+        passwd_changed_on: parsed.passwd_changed_on,
+      }),
       ...(parsed.custom_fields && { custom_fields: parsed.custom_fields }),
       ...(parsed.memberships && { memberships: parsed.memberships }),
-      ...(parsed.groups && { groups: parsed.groups })
+      ...(parsed.groups && { groups: parsed.groups }),
     };
 
     return {
-      user: validUser
+      user: validUser,
     };
   }
 
@@ -219,11 +247,8 @@ export class UsersClient extends BaseClient {
    * - 204 No Content: Deletion successful
    */
   async deleteUser(id: number): Promise<void> {
-    await this.performRequest(
-      `users/${id}.json`,
-      {
-        method: "DELETE",
-      }
-    );
+    await this.performRequest(`users/${id}.json`, {
+      method: "DELETE",
+    });
   }
 }
