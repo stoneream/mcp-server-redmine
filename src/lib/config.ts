@@ -9,11 +9,17 @@ const ConfigSchema = z.object({
   // RedmineのAPI設定
   redmine: z.object({
     apiKey: z.string({
-      required_error: "REDMINE_API_KEY environment variable is required",
+      error: (issue) =>
+        issue.input === undefined
+          ? "REDMINE_API_KEY environment variable is required"
+          : undefined,
     }),
     host: z
       .string({
-        required_error: "REDMINE_HOST environment variable is required",
+        error: (issue) =>
+          issue.input === undefined
+            ? "REDMINE_HOST environment variable is required"
+            : undefined,
       })
       .url("REDMINE_HOST must be a valid URL"),
   }),
@@ -49,7 +55,7 @@ try {
 } catch (error) {
   if (error instanceof z.ZodError) {
     console.error("Configuration error:");
-    error.errors.forEach((err) => {
+    error.issues.forEach((err) => {
       console.error(`- ${err.path.join(".")}: ${err.message}`);
     });
   } else {
