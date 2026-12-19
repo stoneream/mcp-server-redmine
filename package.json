@@ -4,15 +4,15 @@
   "description": "MCP server for Redmine integration",
   "license": "MIT",
   "author": "",
-  "homepage": "https://github.com/yonaka15/mcp-server-redmine",
-  "bugs": "https://github.com/yonaka15/mcp-server-redmine/issues",
+  "homepage": "https://github.com/stoneream/mcp-server-redmine",
+  "bugs": "https://github.com/stoneream/mcp-server-redmine/issues",
   "type": "module",
   "bin": {
     "mcp-server-redmine": "./dist/index.js"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yonaka15/mcp-server-redmine.git"
+    "url": "git+https://github.com/stoneream/mcp-server-redmine.git"
   },
   "engines": {
     "node": ">=22"
