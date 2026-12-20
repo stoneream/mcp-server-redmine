@@ -49,7 +49,7 @@ export const RedmineProjectSchema = z.object({
   id: z.number(),
   name: z.string(),
   identifier: z.string(),
-  description: z.string().optional(),
+  description: z.string().nullable().optional(), // null when the project has no description
   homepage: z.string().optional(),
   status: z.number(), // 1: active, 5: archived, 9: closed
   parent: z.optional(

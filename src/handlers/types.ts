@@ -128,6 +128,30 @@ export function asNumberOrSpecial(
   return String(num);
 }
 
+// Characters Redmine allows in a project identifier, also matching numeric IDs
+const PROJECT_ID_OR_IDENTIFIER_PATTERN = /^[a-z0-9][a-z0-9_-]*$/;
+
+/**
+ * Validate a project reference given as a numeric ID or an identifier (key)
+ * @param value The value to validate, e.g. 22, "22" or "diary-generator"
+ * @returns The value as a string, safe to embed in a request path
+ */
+export function asProjectIdOrIdentifier(value: unknown): string {
+  if (typeof value === "number") {
+    if (Number.isInteger(value) && value > 0) {
+      return String(value);
+    }
+  } else if (
+    typeof value === "string" &&
+    PROJECT_ID_OR_IDENTIFIER_PATTERN.test(value)
+  ) {
+    return value;
+  }
+  throw new ValidationError(
+    `Invalid project id: ${value} (must be a numeric ID or a project key such as "my-project")`,
+  );
+}
+
 /**
  * Pagination parameters interface
  */
