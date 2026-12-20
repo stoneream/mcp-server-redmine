@@ -72,6 +72,11 @@ export const ISSUE_LIST_TOOL: Tool = {
         type: "number",
         description: "Filter by parent issue ID",
       },
+      subject: {
+        type: "string",
+        description:
+          "Filter by text contained in the subject, case-insensitive. For example, [shoku] finds issues whose subject includes [shoku]",
+      },
       // Date filters
       created_on: {
         type: "string",
@@ -386,5 +391,18 @@ export const ISSUE_GET_TOOL: Tool = {
       },
     },
     required: ["id"],
+  },
+};
+
+// List issue statuses tool
+export const ISSUE_STATUS_LIST_TOOL: Tool = {
+  name: "list_issue_statuses",
+  description:
+    "List all issue statuses with their IDs and whether each one closes an issue. " +
+    "Use it to find the status_id for create_issue, update_issue or list_issues. " +
+    "Available since Redmine 1.3",
+  inputSchema: {
+    type: "object",
+    properties: {},
   },
 };

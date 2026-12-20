@@ -128,6 +128,22 @@ export function asNumberOrSpecial(
   return String(num);
 }
 
+/**
+ * Validate a required ID given as a positive integer
+ * @param value The value to validate
+ * @param name The argument name, used in the error message
+ * @returns The ID as a number
+ */
+export function asPositiveInteger(value: unknown, name: string): number {
+  const num = typeof value === "string" && value !== "" ? Number(value) : value;
+  if (typeof num !== "number" || !Number.isInteger(num) || num <= 0) {
+    throw new ValidationError(
+      `${name} is required and must be a positive integer`,
+    );
+  }
+  return num;
+}
+
 // Characters Redmine allows in a project identifier, also matching numeric IDs
 const PROJECT_ID_OR_IDENTIFIER_PATTERN = /^[a-z0-9][a-z0-9_-]*$/;
 

@@ -27,6 +27,7 @@ export interface IssueListParams {
   status_id?: "open" | "closed" | "*" | number;
   assigned_to_id?: number | "me";
   parent_id?: number;
+  subject?: string; // e.g. "~text" for subjects containing text
   created_on?: string;
   updated_on?: string;
   [key: `cf_${number}`]: string; // Custom fields e.g. cf_1, cf_2
@@ -106,6 +107,32 @@ export interface RedmineIssue {
     relation_type: string; // e.g. "relates", "duplicates", "blocks"
     delay: number | null; // Delay in days for "precedes" and "follows" relations
   }[];
+  watchers?: {
+    id: number;
+    name: string;
+  }[];
+  children?: {
+    // First level of subtasks only
+    id: number;
+    tracker?: {
+      id: number;
+      name: string;
+    };
+    subject: string;
+  }[];
+  attachments?: {
+    id: number;
+    filename: string;
+    filesize?: number;
+    content_type?: string | null;
+    description?: string | null;
+    content_url?: string;
+    author?: {
+      id: number;
+      name: string;
+    };
+    created_on?: string;
+  }[];
   journals?: {
     id: number;
     user: {
@@ -157,4 +184,12 @@ export interface RedmineIssueCreate {
 export interface RedmineIssueUpdate extends Partial<RedmineIssueCreate> {
   notes?: string; // Add notes during update
   private_notes?: boolean; // Add private notes
+}
+
+// GET /issue_statuses.json
+export interface RedmineIssueStatus {
+  id: number;
+  name: string;
+  is_closed: boolean;
+  description?: string | null;
 }

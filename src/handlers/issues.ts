@@ -2,6 +2,7 @@ import {
   HandlerContext,
   ToolResponse,
   asNumber,
+  asPositiveInteger,
   asProjectIdOrIdentifier,
   extractPaginationParams,
   ValidationError,
@@ -64,6 +65,14 @@ export function createIssuesHandlers(context: HandlerContext) {
           params.tracker_id = asNumber(argsObj.tracker_id);
         if ("parent_id" in argsObj)
           params.parent_id = asNumber(argsObj.parent_id);
+        if ("subject" in argsObj) {
+          const subject = String(argsObj.subject);
+          if (subject.length === 0) {
+            throw new ValidationError("subject must not be empty");
+          }
+          // "~" is Redmine's "contains" operator
+          params.subject = `~${subject}`;
+        }
 
         // Handle status_id special values
         if ("status_id" in argsObj) {
@@ -338,6 +347,75 @@ export function createIssuesHandlers(context: HandlerContext) {
       }
     },
 
-    // ... rest of the handlers unchanged ...
+    /**
+     * Deletes an issue
+     */
+    delete_issue: async (args: unknown): Promise<ToolResponse> =>
+      runIssueAction(async () => {
+        const id = asPositiveInteger(argsOf(args).id, "id");
+        await client.issues.deleteIssue(id);
+        return formatters.formatIssueDeleted(id);
+      }),
+
+    /**
+     * Adds a user to the watchers of an issue
+     */
+    add_issue_watcher: async (args: unknown): Promise<ToolResponse> =>
+      runIssueAction(async () => {
+        const argsObj = argsOf(args);
+        const issueId = asPositiveInteger(argsObj.issue_id, "issue_id");
+        const userId = asPositiveInteger(argsObj.user_id, "user_id");
+        await client.issues.addWatcher(issueId, userId);
+        return `Added user ${userId} to the watchers of Redmine issue #${issueId}: ${issueUrl(issueId)}`;
+      }),
+
+    /**
+     * Removes a user from the watchers of an issue
+     */
+    remove_issue_watcher: async (args: unknown): Promise<ToolResponse> =>
+      runIssueAction(async () => {
+        const argsObj = argsOf(args);
+        const issueId = asPositiveInteger(argsObj.issue_id, "issue_id");
+        const userId = asPositiveInteger(argsObj.user_id, "user_id");
+        await client.issues.removeWatcher(issueId, userId);
+        return `Removed user ${userId} from the watchers of Redmine issue #${issueId}: ${issueUrl(issueId)}`;
+      }),
+
+    /**
+     * Lists all issue statuses
+     */
+    list_issue_statuses: async (): Promise<ToolResponse> =>
+      runIssueAction(async () => {
+        const { issue_statuses } = await client.issues.getIssueStatuses();
+        return formatters.formatIssueStatuses(issue_statuses);
+      }),
   };
+}
+
+function argsOf(args: unknown): Record<string, unknown> {
+  if (typeof args !== "object" || args === null) {
+    throw new ValidationError("Arguments must be an object");
+  }
+  return args as Record<string, unknown>;
+}
+
+async function runIssueAction(
+  action: () => Promise<string>,
+): Promise<ToolResponse> {
+  try {
+    return {
+      content: [{ type: "text", text: await action() }],
+      isError: false,
+    };
+  } catch (error) {
+    return {
+      content: [
+        {
+          type: "text",
+          text: error instanceof Error ? error.message : String(error),
+        },
+      ],
+      isError: true,
+    };
+  }
 }

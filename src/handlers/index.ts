@@ -15,6 +15,7 @@ import { createIssuesHandlers } from "./issues.js";
 import { createProjectsHandlers } from "./projects.js";
 import { createTimeEntriesHandlers } from "./time_entries.js";
 import { createUserHandlers } from "./users.js";
+import { createMembershipsHandlers } from "./memberships.js";
 import { formatAllowedStatuses } from "../formatters/projects.js"; // Import the new formatter
 
 // Create handler context
@@ -35,6 +36,7 @@ const issuesHandlers = createIssuesHandlers(context);
 const projectsHandlers = createProjectsHandlers(context, formatAllowedStatuses);
 const timeEntriesHandlers = createTimeEntriesHandlers(context);
 const usersHandlers = createUserHandlers(context);
+const membershipsHandlers = createMembershipsHandlers(context);
 
 // Create handler map
 const handlers = {
@@ -42,6 +44,7 @@ const handlers = {
   ...projectsHandlers,
   ...timeEntriesHandlers,
   ...usersHandlers,
+  ...membershipsHandlers,
 };
 
 // Initialize server
