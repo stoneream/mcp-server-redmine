@@ -6,6 +6,7 @@ import {
   ValidationError,
 } from "./types.js";
 import * as formatters from "../formatters/index.js";
+import { issueUrl } from "../formatters/urls.js";
 import type {
   RedmineIssueCreate,
   RedmineIssueUpdate,
@@ -234,7 +235,7 @@ export function createIssuesHandlers(context: HandlerContext) {
           content: [
             {
               type: "text",
-              text: `Issue #${response.issue.id} created successfully`,
+              text: `Redmine issue #${response.issue.id} created successfully: ${issueUrl(response.issue.id)}`,
             },
           ],
           isError: false,
@@ -318,7 +319,7 @@ export function createIssuesHandlers(context: HandlerContext) {
           content: [
             {
               type: "text",
-              text: `Issue #${id} updated successfully`,
+              text: `Redmine issue #${id} updated successfully: ${issueUrl(id)}`,
             },
           ],
           isError: false,

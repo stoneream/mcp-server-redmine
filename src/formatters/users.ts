@@ -163,7 +163,7 @@ export function formatUserResult(
   return `<?xml version="1.0" encoding="UTF-8"?>
 <response>
   <status>success</status>
-  <message>User #${user.id} was successfully ${action}.</message>
+  <message>Redmine user ${user.id} was successfully ${action}.</message>
   ${formatUser(user)}
 </response>`;
 }
@@ -175,7 +175,7 @@ export function formatUserDeleted(id: number): string {
   const response = `<?xml version="1.0" encoding="UTF-8"?>
 <response>
   <status>success</status>
-  <message>User #${id} was successfully deleted.</message>
+  <message>Redmine user ${id} was successfully deleted.</message>
 </response>`;
   return response;
 }
