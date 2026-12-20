@@ -2,6 +2,7 @@ import type {
   RedmineApiResponse,
   RedmineTimeEntry,
 } from "../lib/types/index.js";
+import { issueUrl } from "./urls.js";
 
 /**
  * Format a single time entry
@@ -18,6 +19,7 @@ export function formatTimeEntry(entry: RedmineTimeEntry): string {
       ? `
   <issue>
     <id>${entry.issue.id}</id>
+    <url>${issueUrl(entry.issue.id)}</url>
   </issue>`
       : ""
   }
@@ -100,6 +102,6 @@ export function formatTimeEntryResult(
 export function formatTimeEntryDeleted(id: number): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <response>
-  <message>Time entry #${id} was successfully deleted.</message>
+  <message>Redmine time entry ${id} was successfully deleted.</message>
 </response>`;
 }

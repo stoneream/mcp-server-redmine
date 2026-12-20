@@ -49,6 +49,13 @@ Supports stable resources from Redmine REST API:
   - Custom field support
 - Delete Time Entries
 
+### Issue Number Notation
+
+Redmine issues and GitHub issues / pull requests both use `#123`, so a bare `#123` does not tell the reader which one is meant. To avoid this:
+
+- Issue and project output includes the Redmine web URL (`<url>`).
+- On connect, the server sends MCP `instructions` asking the client to write Redmine issues in replies as `Redmine #123` or as a link to the URL, never as a bare `#123`. Inside Redmine issue descriptions and notes, `#123` stays as is, since it is Redmine's own link syntax.
+
 ## Usage with Claude
 
 First build the server from a clone of this repository (see [Building](#building)):

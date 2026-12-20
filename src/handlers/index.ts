@@ -8,6 +8,7 @@ import {
 
 import { redmineClient } from "../lib/client/index.js";
 import config from "../lib/config.js";
+import { SERVER_INSTRUCTIONS } from "./instructions.js";
 import * as tools from "../tools/index.js";
 import { HandlerContext } from "./types.js";
 import { createIssuesHandlers } from "./issues.js";
@@ -53,6 +54,7 @@ const server = new Server(
     capabilities: {
       tools: {},
     },
+    instructions: SERVER_INSTRUCTIONS,
   },
 );
 

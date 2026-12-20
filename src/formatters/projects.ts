@@ -3,6 +3,7 @@ import type {
   RedmineProject,
   RedmineIssue,
 } from "../lib/types/index.js";
+import { projectUrl } from "./urls.js";
 
 /**
  * Convert project status to string
@@ -28,6 +29,7 @@ export function formatProject(project: RedmineProject): string {
   <id>${project.id}</id>
   <name>${project.name}</name>
   <identifier>${project.identifier}</identifier>
+  <url>${projectUrl(project.identifier)}</url>
   <status>${formatStatus(project.status)}</status>
   <is_public>${project.is_public ? "yes" : "no"}</is_public>
   ${project.parent ? `<parent>${project.parent.name}</parent>` : ""}

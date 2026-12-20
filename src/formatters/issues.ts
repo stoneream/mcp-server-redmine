@@ -1,4 +1,5 @@
 import type { RedmineApiResponse, RedmineIssue } from "../lib/types/index.js";
+import { issueUrl } from "./urls.js";
 
 /**
  * Escape XML special characters
@@ -97,6 +98,7 @@ export function formatIssue(issue: RedmineIssue): string {
 
   return `<issue>
   <id>${issue.id}</id>
+  <url>${issueUrl(issue.id)}</url>
   <subject>${escapeXml(issue.subject)}</subject>
   <project>${escapeXml(issue.project?.name)}</project>
   <tracker>${escapeXml(issue.tracker?.name)}</tracker>
@@ -155,7 +157,7 @@ export function formatIssueResult(
   const response = `<?xml version="1.0" encoding="UTF-8"?>
 <response>
   <status>success</status>
-  <message>Issue #${issue.id} was successfully ${action}.</message>
+  <message>Redmine issue #${issue.id} was successfully ${action}: ${issueUrl(issue.id)}</message>
   ${formatIssue(issue)}
 </response>`;
   return response;
@@ -168,7 +170,7 @@ export function formatIssueDeleted(id: number): string {
   const response = `<?xml version="1.0" encoding="UTF-8"?>
 <response>
   <status>success</status>
-  <message>Issue #${id} was successfully deleted.</message>
+  <message>Redmine issue #${id} was successfully deleted.</message>
 </response>`;
   return response;
 }
