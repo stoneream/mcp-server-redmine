@@ -206,22 +206,6 @@ ${issues}
 }
 
 /**
- * Format issue create/update result
- */
-export function formatIssueResult(
-  issue: RedmineIssue,
-  action: "created" | "updated",
-): string {
-  const response = `<?xml version="1.0" encoding="UTF-8"?>
-<response>
-  <status>success</status>
-  <message>Redmine issue #${issue.id} was successfully ${action}: ${issueUrl(issue.id)}</message>
-  ${formatIssue(issue)}
-</response>`;
-  return response;
-}
-
-/**
  * Format issue deletion result
  */
 export function formatIssueDeleted(id: number): string {

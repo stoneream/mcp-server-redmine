@@ -1,7 +1,6 @@
 export {
   formatIssue,
   formatIssues,
-  formatIssueResult,
   formatIssueDeleted,
   formatIssueStatuses,
 } from "./issues.js";

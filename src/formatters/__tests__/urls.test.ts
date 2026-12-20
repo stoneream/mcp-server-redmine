@@ -1,11 +1,6 @@
 import { expect, describe, it } from "@jest/globals";
 import { issueUrl, projectUrl } from "../urls.js";
-import {
-  formatIssue,
-  formatIssueResult,
-  formatProject,
-  formatTimeEntry,
-} from "../index.js";
+import { formatIssue, formatProject, formatTimeEntry } from "../index.js";
 import * as fixtures from "../../lib/__tests__/helpers/fixtures.js";
 import type {
   RedmineIssue,
@@ -32,14 +27,6 @@ describe("Redmine web URLs", () => {
   it("formatIssue includes the issue URL", () => {
     expect(formatIssue(issue)).toContain(
       `<url>${host}/issues/${issue.id}</url>`,
-    );
-  });
-
-  it("formatIssueResult names the issue as a Redmine issue with its URL", () => {
-    const text = formatIssueResult(issue, "created");
-
-    expect(text).toContain(
-      `Redmine issue #${issue.id} was successfully created: ${host}/issues/${issue.id}`,
     );
   });
 
