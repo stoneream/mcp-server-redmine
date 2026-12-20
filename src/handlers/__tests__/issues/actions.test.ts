@@ -128,12 +128,15 @@ describe("issue handlers", () => {
     );
   });
 
-  it("list_issues rejects an empty subject", async () => {
-    const result = await handlers.list_issues({ subject: "" });
+  it.each(["", "a".repeat(256)])(
+    "list_issues rejects a subject of length %#",
+    async (subject) => {
+      const result = await handlers.list_issues({ subject });
 
-    expect(result.isError).toBe(true);
-    expect(issues.getIssues).not.toHaveBeenCalled();
-  });
+      expect(result.isError).toBe(true);
+      expect(issues.getIssues).not.toHaveBeenCalled();
+    },
+  );
 
   it("get_issue shows watchers, relations, subtasks and attachments", async () => {
     const issue = {

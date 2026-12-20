@@ -3,6 +3,7 @@ import type {
   RedmineTimeEntry,
 } from "../lib/types/index.js";
 import { issueUrl } from "./urls.js";
+import { escapeXml } from "./xml.js";
 
 /**
  * Format a single time entry
@@ -12,7 +13,7 @@ export function formatTimeEntry(entry: RedmineTimeEntry): string {
   <id>${entry.id}</id>
   <project>
     <id>${entry.project.id}</id>
-    <name>${entry.project.name}</name>
+    <name>${escapeXml(entry.project.name)}</name>
   </project>
   ${
     entry.issue
@@ -25,14 +26,14 @@ export function formatTimeEntry(entry: RedmineTimeEntry): string {
   }
   <user>
     <id>${entry.user.id}</id>
-    <name>${entry.user.name}</name>
+    <name>${escapeXml(entry.user.name)}</name>
   </user>
   <activity>
     <id>${entry.activity.id}</id>
-    <name>${entry.activity.name}</name>
+    <name>${escapeXml(entry.activity.name)}</name>
   </activity>
   <hours>${entry.hours}</hours>
-  <comments>${entry.comments || ""}</comments>
+  <comments>${escapeXml(entry.comments)}</comments>
   <spent_on>${entry.spent_on}</spent_on>
   <created_on>${entry.created_on}</created_on>
   <updated_on>${entry.updated_on}</updated_on>
@@ -44,8 +45,8 @@ export function formatTimeEntry(entry: RedmineTimeEntry): string {
       .map(
         (field) => `
     <field>
-      <name>${field.name}</name>
-      <value>${Array.isArray(field.value) ? field.value.join(", ") : field.value}</value>
+      <name>${escapeXml(field.name)}</name>
+      <value>${escapeXml(Array.isArray(field.value) ? field.value.join(", ") : field.value)}</value>
     </field>`,
       )
       .join("")}

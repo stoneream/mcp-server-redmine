@@ -4,6 +4,7 @@ import type {
   RedmineIssue,
 } from "../lib/types/index.js";
 import { projectUrl } from "./urls.js";
+import { escapeXml } from "./xml.js";
 
 /**
  * Convert project status to string
@@ -27,15 +28,15 @@ function formatStatus(status: number): string {
 export function formatProject(project: RedmineProject): string {
   return `<project>
   <id>${project.id}</id>
-  <name>${project.name}</name>
-  <identifier>${project.identifier}</identifier>
-  <url>${projectUrl(project.identifier)}</url>
+  <name>${escapeXml(project.name)}</name>
+  <identifier>${escapeXml(project.identifier)}</identifier>
+  <url>${escapeXml(projectUrl(project.identifier))}</url>
   <status>${formatStatus(project.status)}</status>
   <is_public>${project.is_public ? "yes" : "no"}</is_public>
-  ${project.parent ? `<parent>${project.parent.name}</parent>` : ""}
+  ${project.parent ? `<parent>${escapeXml(project.parent.name)}</parent>` : ""}
   <created_on>${project.created_on}</created_on>
-  ${project.homepage ? `<homepage>${project.homepage}</homepage>` : ""}
-  ${project.description ? `<description>${project.description}</description>` : ""}
+  ${project.homepage ? `<homepage>${escapeXml(project.homepage)}</homepage>` : ""}
+  ${project.description ? `<description>${escapeXml(project.description)}</description>` : ""}
   ${
     project.enabled_modules?.length
       ? `
@@ -48,7 +49,7 @@ export function formatProject(project: RedmineProject): string {
     project.trackers?.length
       ? `
   <trackers>
-    ${project.trackers.map((tracker) => `<tracker>${tracker.name}</tracker>`).join("\n    ")}
+    ${project.trackers.map((tracker) => `<tracker>${escapeXml(tracker.name)}</tracker>`).join("\n    ")}
   </trackers>`
       : ""
   }
@@ -56,7 +57,7 @@ export function formatProject(project: RedmineProject): string {
     project.issue_categories?.length
       ? `
   <categories>
-    ${project.issue_categories.map((category) => `<category>${category.name}</category>`).join("\n    ")}
+    ${project.issue_categories.map((category) => `<category>${escapeXml(category.name)}</category>`).join("\n    ")}
   </categories>`
       : ""
   }
@@ -67,7 +68,7 @@ export function formatProject(project: RedmineProject): string {
     ${project.time_entry_activities
       .map(
         (activity) =>
-          `<activity${activity.is_default ? ' default="true"' : ""}${!activity.active ? ' active="false"' : ""}>${activity.name}</activity>`,
+          `<activity${activity.is_default ? ' default="true"' : ""}${!activity.active ? ' active="false"' : ""}>${escapeXml(activity.name)}</activity>`,
       )
       .join("\n    ")}
   </time_entry_activities>`
@@ -81,8 +82,8 @@ export function formatProject(project: RedmineProject): string {
       .map(
         (field) => `
     <field>
-      <name>${field.name}</name>
-      <value>${Array.isArray(field.value) ? field.value.join(", ") : field.value}</value>
+      <name>${escapeXml(field.name)}</name>
+      <value>${escapeXml(Array.isArray(field.value) ? field.value.join(", ") : field.value)}</value>
     </field>`,
       )
       .join("")}
@@ -119,7 +120,7 @@ export function formatProjectResult(
 ): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <response>
-  <message>Project "${project.name}" was successfully ${action}.</message>
+  <message>Project "${escapeXml(project.name)}" was successfully ${action}.</message>
   ${formatProject(project)}
 </response>`;
 }
@@ -159,7 +160,7 @@ export function formatAllowedStatuses(
   const formattedStatuses = statuses
     .map(
       (status) =>
-        `- ${status.name} (ID: ${status.id}${status.is_closed ? ", Closed" : ""})`,
+        `- ${escapeXml(status.name)} (ID: ${status.id}${status.is_closed ? ", Closed" : ""})`,
     )
     .join("\n");
   return `Available Issue Statuses:\n${formattedStatuses}`;

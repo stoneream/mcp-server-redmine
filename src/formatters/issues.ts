@@ -4,21 +4,7 @@ import type {
   RedmineIssueStatus,
 } from "../lib/types/index.js";
 import { issueUrl } from "./urls.js";
-
-/**
- * Escape XML special characters
- */
-function escapeXml(unsafe: string | null | undefined): string {
-  if (unsafe === null || unsafe === undefined) {
-    return "";
-  }
-  return unsafe
-    .replace(/[&]/g, "&amp;")
-    .replace(/[<]/g, "&lt;")
-    .replace(/[>]/g, "&gt;")
-    .replace(/["]/g, "&quot;")
-    .replace(/[']/g, "&apos;");
-}
+import { escapeXml } from "./xml.js";
 
 /**
  * Format custom fields

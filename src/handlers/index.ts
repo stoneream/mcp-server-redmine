@@ -3,13 +3,12 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
-  Tool,
 } from "@modelcontextprotocol/sdk/types.js";
 
 import { redmineClient } from "../lib/client/index.js";
 import config from "../lib/config.js";
 import { SERVER_INSTRUCTIONS } from "./instructions.js";
-import * as tools from "../tools/index.js";
+import { listTools } from "../tools/list.js";
 import { HandlerContext } from "./types.js";
 import { createIssuesHandlers } from "./issues.js";
 import { createProjectsHandlers } from "./projects.js";
@@ -65,14 +64,7 @@ const server = new Server(
 server.setRequestHandler(ListToolsRequestSchema, async () => ({
   // Dynamically build the list of tools from the tools module at runtime
   // This ensures that any tool added to tools/index.ts is automatically included.
-  tools: Object.values(tools).filter(
-    (t) =>
-      typeof t === "object" &&
-      t !== null &&
-      "name" in t &&
-      "description" in t &&
-      "inputSchema" in t,
-  ) as Tool[],
+  tools: listTools(),
 }));
 
 // Tool execution handler

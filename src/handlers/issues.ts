@@ -67,8 +67,11 @@ export function createIssuesHandlers(context: HandlerContext) {
           params.parent_id = asNumber(argsObj.parent_id);
         if ("subject" in argsObj) {
           const subject = String(argsObj.subject);
-          if (subject.length === 0) {
-            throw new ValidationError("subject must not be empty");
+          // Redmine limits a subject to 255 characters
+          if (subject.length === 0 || subject.length > 255) {
+            throw new ValidationError(
+              "subject must be between 1 and 255 characters",
+            );
           }
           // "~" is Redmine's "contains" operator
           params.subject = `~${subject}`;

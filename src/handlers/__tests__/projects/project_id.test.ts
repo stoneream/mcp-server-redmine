@@ -1,7 +1,11 @@
 import { jest, expect, describe, it, beforeEach } from "@jest/globals";
 import type { Mock } from "jest-mock";
 import { createProjectsHandlers } from "../../projects.js";
-import { HandlerContext, asProjectIdOrIdentifier } from "../../types.js";
+import {
+  HandlerContext,
+  asPositiveInteger,
+  asProjectIdOrIdentifier,
+} from "../../types.js";
 import { RedmineProject } from "../../../lib/types/index.js";
 
 type ProjectsClient = HandlerContext["client"]["projects"];
@@ -28,14 +32,57 @@ describe("asProjectIdOrIdentifier", () => {
     expect(asProjectIdOrIdentifier(value)).toBe(expected);
   });
 
-  it.each([0, -1, 1.5, "", "../users", "a/b", "Project", "-x", null, {}])(
-    "rejects %p",
-    (value) => {
-      expect(() => asProjectIdOrIdentifier(value)).toThrow(
-        "Invalid project id",
-      );
-    },
-  );
+  it("accepts a key of up to 100 characters", () => {
+    const key = "a".repeat(100);
+
+    expect(asProjectIdOrIdentifier(key)).toBe(key);
+  });
+
+  it.each([
+    0,
+    -1,
+    1.5,
+    2 ** 53,
+    "",
+    "../users",
+    "a/b",
+    "Project",
+    "-x",
+    "a".repeat(101),
+    null,
+    {},
+  ])("rejects %p", (value) => {
+    expect(() => asProjectIdOrIdentifier(value)).toThrow("Invalid project id");
+  });
+});
+
+describe("asPositiveInteger", () => {
+  it.each([
+    [12, 12],
+    ["12", 12],
+  ])("accepts %p", (value, expected) => {
+    expect(asPositiveInteger(value, "id")).toBe(expected);
+  });
+
+  it.each([
+    0,
+    -1,
+    1.5,
+    2 ** 53,
+    "0",
+    "0x10",
+    "1e3",
+    " 12",
+    "12abc",
+    "",
+    null,
+    undefined,
+    [1],
+  ])("rejects %p", (value) => {
+    expect(() => asPositiveInteger(value, "id")).toThrow(
+      "id is required and must be a positive integer",
+    );
+  });
 });
 
 describe("project handlers with a project key", () => {

@@ -3,15 +3,7 @@ import type {
   RedmineMembershipList,
   RedmineRole,
 } from "../lib/types/index.js";
-
-function escapeXml(unsafe: string): string {
-  return unsafe
-    .replace(/[&]/g, "&amp;")
-    .replace(/[<]/g, "&lt;")
-    .replace(/[>]/g, "&gt;")
-    .replace(/["]/g, "&quot;")
-    .replace(/[']/g, "&apos;");
-}
+import { escapeXml } from "./xml.js";
 
 /**
  * Format a single project membership
