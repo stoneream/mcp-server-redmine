@@ -179,7 +179,6 @@ export const RedmineIssueSchema = z.object({
       id: z.number(),
     })
     .optional(),
-  // children: z.array(RedmineIssueSchema).optional(), // Recursive, handle carefully or omit if not directly nesting
 
   // Added based on the reference document for list_project_statuses
   allowed_statuses: z.array(AllowedStatusSchema).optional(),

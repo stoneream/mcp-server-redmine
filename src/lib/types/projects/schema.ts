@@ -21,8 +21,6 @@ const validIncludeValues = [
   "issue_custom_fields",
 ] as const;
 
-// type ModuleName = (typeof validModuleNames)[number]; // Unused - commented out
-
 export const ProjectQuerySchema = z.object({
   offset: z.number().int().min(0).optional(),
   limit: z.number().int().min(1).max(100).optional(),

@@ -1,19 +1,3 @@
-// // 外部参照用のinclude可能な値のリスト（GET /issues.json）
-// const LIST_ISSUE_INCLUDES = ['attachments', 'relations'] as const;
-// type ListIssueInclude = typeof LIST_ISSUE_INCLUDES[number]; // Unused
-
-// // 外部参照用のinclude可能な値のリスト（GET /issues/:id.json）
-// const SHOW_ISSUE_INCLUDES = [
-//   'children',
-//   'attachments',
-//   'relations',
-//   'changesets',
-//   'journals',
-//   'watchers',
-//   'allowed_statuses'
-// ] as const;
-// type ShowIssueInclude = typeof SHOW_ISSUE_INCLUDES[number]; // Unused
-
 // Query params
 export interface IssueListParams {
   offset?: number;
@@ -146,7 +130,6 @@ export interface RedmineIssue {
       new_value?: string | null;
     }[];
   }[];
-  // children?: RedmineIssue[]; // If 'children' is included. Be careful with recursion.
 
   // Added based on the reference document for list_project_statuses
   allowed_statuses?: {
