@@ -96,10 +96,7 @@ export interface RedmineIssue {
   updated_on: string; // datetime
   closed_on?: string | null; // datetime or null
   // Included via 'include' parameter
-  notes?: string; // from journals
-  private_notes?: boolean; // from journals (if permission)
   is_private?: boolean;
-  watcher_user_ids?: number[];
   relations?: {
     id: number;
     issue_id: number; // ID of the source issue

@@ -146,10 +146,7 @@ export const RedmineIssueSchema = z.object({
   updated_on: z.string(), // datetime
   closed_on: z.string().nullable().optional(), // datetime or null
   // Optional fields based on 'include' parameter
-  notes: z.string().optional(), // for journals
-  private_notes: z.boolean().optional(), // for journals if the user has permission
   is_private: z.boolean().optional(),
-  watcher_user_ids: z.array(z.number()).optional(),
   relations: z.array(RedmineRelationSchema).optional(),
   watchers: z.array(z.object({ id: z.number(), name: z.string() })).optional(),
   // Only the first level of subtasks is kept
