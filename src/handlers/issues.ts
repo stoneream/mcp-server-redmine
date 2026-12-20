@@ -73,7 +73,8 @@ export function createIssuesHandlers(context: HandlerContext) {
               "subject must be between 1 and 255 characters",
             );
           }
-          // "~" is Redmine's "contains" operator
+          // "~" is Redmine's "contains" operator. It matches subjects that
+          // contain every space-separated word, in any order.
           params.subject = `~${subject}`;
         }
 
@@ -81,7 +82,10 @@ export function createIssuesHandlers(context: HandlerContext) {
         if ("status_id" in argsObj) {
           const statusId = String(argsObj.status_id);
           if (!["open", "closed", "*"].includes(statusId)) {
-            params.status_id = asNumber(argsObj.status_id);
+            params.status_id = asPositiveInteger(
+              argsObj.status_id,
+              "status_id",
+            );
           } else {
             params.status_id = statusId as "open" | "closed" | "*";
           }

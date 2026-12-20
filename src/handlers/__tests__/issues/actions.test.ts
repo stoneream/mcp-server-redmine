@@ -128,6 +128,31 @@ describe("issue handlers", () => {
     );
   });
 
+  it("list_issues filters by a status ID", async () => {
+    issues.getIssues.mockResolvedValueOnce({
+      issues: [],
+      total_count: 0,
+      offset: 0,
+      limit: 25,
+    });
+
+    await handlers.list_issues({ status_id: "5" });
+
+    expect(issues.getIssues).toHaveBeenCalledWith(
+      expect.objectContaining({ status_id: 5 }),
+    );
+  });
+
+  it.each(["0", "0x10", "cancel"])(
+    "list_issues rejects the status_id %p",
+    async (status_id) => {
+      const result = await handlers.list_issues({ status_id });
+
+      expect(result.isError).toBe(true);
+      expect(issues.getIssues).not.toHaveBeenCalled();
+    },
+  );
+
   it.each(["", "a".repeat(256)])(
     "list_issues rejects a subject of length %#",
     async (subject) => {

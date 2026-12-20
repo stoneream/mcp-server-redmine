@@ -10,12 +10,7 @@ import config from "../lib/config.js";
 import { SERVER_INSTRUCTIONS } from "./instructions.js";
 import { listTools } from "../tools/list.js";
 import { HandlerContext } from "./types.js";
-import { createIssuesHandlers } from "./issues.js";
-import { createProjectsHandlers } from "./projects.js";
-import { createTimeEntriesHandlers } from "./time_entries.js";
-import { createUserHandlers } from "./users.js";
-import { createMembershipsHandlers } from "./memberships.js";
-import { formatAllowedStatuses } from "../formatters/projects.js"; // Import the new formatter
+import { createToolHandlers } from "./registry.js";
 
 // Create handler context
 const context: HandlerContext = {
@@ -29,22 +24,8 @@ const context: HandlerContext = {
   },
 };
 
-// Create resource handlers
-const issuesHandlers = createIssuesHandlers(context);
-// Pass the formatter function to createProjectsHandlers
-const projectsHandlers = createProjectsHandlers(context, formatAllowedStatuses);
-const timeEntriesHandlers = createTimeEntriesHandlers(context);
-const usersHandlers = createUserHandlers(context);
-const membershipsHandlers = createMembershipsHandlers(context);
-
 // Create handler map
-const handlers = {
-  ...issuesHandlers,
-  ...projectsHandlers,
-  ...timeEntriesHandlers,
-  ...usersHandlers,
-  ...membershipsHandlers,
-};
+const handlers = createToolHandlers(context);
 
 // Initialize server
 const server = new Server(

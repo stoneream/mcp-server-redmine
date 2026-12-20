@@ -1,5 +1,6 @@
 import { expect, describe, it } from "@jest/globals";
 import {
+  formatAllowedStatuses,
   formatIssue,
   formatMemberships,
   formatProject,
@@ -84,5 +85,17 @@ describe("Redmine text cannot forge elements of the tool output", () => {
 
     expect(text).not.toContain("<url>https://evil.example</url>");
     expect(text).toContain(escaped);
+  });
+});
+
+describe("plain text output", () => {
+  it("formatAllowedStatuses shows status names as they are", () => {
+    const text = formatAllowedStatuses([
+      { id: 6, name: "Won't fix", is_closed: true },
+      { id: 7, name: "R&D" },
+    ]);
+
+    expect(text).toContain("- Won't fix (ID: 6, Closed)");
+    expect(text).toContain("- R&D (ID: 7)");
   });
 });

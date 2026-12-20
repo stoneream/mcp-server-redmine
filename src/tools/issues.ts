@@ -61,8 +61,9 @@ export const ISSUE_LIST_TOOL: Tool = {
       },
       status_id: {
         type: "string",
-        description: "Filter by open, closed, * for any, or specific status ID",
-        enum: ["open", "closed", "*"],
+        description:
+          "Filter by open, closed, * for any, or a status ID from list_issue_statuses",
+        pattern: "^(open|closed|\\*|[1-9][0-9]*)$",
       },
       assigned_to_id: {
         type: "string",
@@ -75,7 +76,7 @@ export const ISSUE_LIST_TOOL: Tool = {
       subject: {
         type: "string",
         description:
-          "Filter by text contained in the subject, case-insensitive. For example, [shoku] finds issues whose subject includes [shoku]",
+          'Filter by words in the subject, case-insensitive. Words separated by spaces must all appear, in any order, so this is not a phrase search: for example, "video update" also finds "update the demo video". Without spaces, such as [shoku], it finds subjects that include the text',
       },
       // Date filters
       created_on: {

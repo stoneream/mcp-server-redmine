@@ -160,7 +160,9 @@ export function formatAllowedStatuses(
   const formattedStatuses = statuses
     .map(
       (status) =>
-        `- ${escapeXml(status.name)} (ID: ${status.id}${status.is_closed ? ", Closed" : ""})`,
+        // Plain text, not XML, so the name is not escaped. Status names are
+        // set by Redmine administrators.
+        `- ${status.name} (ID: ${status.id}${status.is_closed ? ", Closed" : ""})`,
     )
     .join("\n");
   return `Available Issue Statuses:\n${formattedStatuses}`;
