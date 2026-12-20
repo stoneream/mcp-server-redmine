@@ -116,6 +116,3 @@ export const RedmineProjectSchema = z.object({
 
 // Export the query params type
 export type ProjectQueryParams = z.infer<typeof ProjectQuerySchema>;
-export type ModuleNames = z.infer<
-  typeof RedmineProjectSchema
->["enabled_module_names"];
