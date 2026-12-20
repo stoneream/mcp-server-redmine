@@ -202,6 +202,11 @@ export class UsersClient extends BaseClient {
         body: JSON.stringify({ user: data }),
       },
     );
+    // Redmine answers a successful update with 204 No Content, so fetch the
+    // updated resource instead of reading it from the empty response
+    if (!response.user) {
+      return this.getUser(id);
+    }
 
     // Validate and ensure user data has ID
     const parsed = RedmineUserSchema.parse(response.user);

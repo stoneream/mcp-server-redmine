@@ -120,6 +120,11 @@ export class IssuesClient extends BaseClient {
         body: JSON.stringify({ issue }),
       },
     );
+    // Redmine answers a successful update with 204 No Content, so fetch the
+    // updated resource instead of reading it from the empty response
+    if (!response.issue) {
+      return this.getIssue(id);
+    }
     return {
       issue: RedmineIssueSchema.parse(response.issue),
     };

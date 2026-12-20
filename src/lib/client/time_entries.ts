@@ -60,6 +60,11 @@ export class TimeEntriesClient extends BaseClient {
       method: "PUT",
       body: JSON.stringify({ time_entry: timeEntry }),
     });
+    // Redmine answers a successful update with 204 No Content, so fetch the
+    // updated resource instead of reading it from the empty response
+    if (!response.time_entry) {
+      return this.getTimeEntry(id);
+    }
     return {
       time_entry: RedmineTimeEntrySchema.parse(response.time_entry),
     };

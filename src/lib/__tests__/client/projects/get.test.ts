@@ -296,6 +296,21 @@ describe("Projects API (GET)", () => {
       expect(result).toEqual(fixtures.singleProjectResponse);
     });
 
+    it("accepts a project whose description is null", async () => {
+      // Redmine returns description: null for a project created without one
+      const response = {
+        project: {
+          ...fixtures.singleProjectResponse.project,
+          description: null,
+        },
+      };
+      mockFetch.mockImplementationOnce(async () => mockResponse(response));
+
+      const result = await client.getProject(projectId);
+
+      expect(result.project.description).toBeNull();
+    });
+
     it("fetches a single project by identifier", async () => {
       // Arrange
       mockFetch.mockImplementationOnce(async () =>

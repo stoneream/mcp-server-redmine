@@ -13,7 +13,7 @@ export interface RedmineProject {
   id: number;
   name: string;
   identifier: string;
-  description?: string;
+  description?: string | null;
   homepage?: string;
   status: number;
   parent?: {

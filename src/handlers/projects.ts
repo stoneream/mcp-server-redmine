@@ -2,7 +2,7 @@ import {
   HandlerContext,
   ToolResponse,
   ValidationError,
-  asNumberOrSpecial,
+  asProjectIdOrIdentifier,
 } from "./types.js";
 import {
   RedmineProjectCreate,
@@ -136,7 +136,7 @@ export function createProjectsHandlers(
             "id is required and must be a string or number",
           );
         }
-        const id = asNumberOrSpecial(args.id);
+        const id = asProjectIdOrIdentifier(args.id);
         const include =
           typeof args.include === "string" ? args.include : undefined;
         if (include && !validateIncludeValues(include)) {
@@ -219,7 +219,7 @@ export function createProjectsHandlers(
             "id is required and must be a string or number for updating a project",
           );
         }
-        const id = asNumberOrSpecial(args.id);
+        const id = asProjectIdOrIdentifier(args.id);
         const { id: _, ...updateData } = args;
         // Ensure at least one updatable field is present besides id
         if (Object.keys(updateData).length === 0) {
@@ -265,7 +265,7 @@ export function createProjectsHandlers(
             "id is required and must be a string or number",
           );
         }
-        const id = asNumberOrSpecial(args.id);
+        const id = asProjectIdOrIdentifier(args.id);
         await client.projects.archiveProject(id);
         return {
           content: [
@@ -303,7 +303,7 @@ export function createProjectsHandlers(
             "id is required and must be a string or number",
           );
         }
-        const id = asNumberOrSpecial(args.id);
+        const id = asProjectIdOrIdentifier(args.id);
         await client.projects.unarchiveProject(id);
         return {
           content: [
@@ -341,7 +341,7 @@ export function createProjectsHandlers(
             "id is required and must be a string or number",
           );
         }
-        const id = asNumberOrSpecial(args.id);
+        const id = asProjectIdOrIdentifier(args.id);
         await client.projects.deleteProject(id);
         return {
           content: [

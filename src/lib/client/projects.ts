@@ -97,6 +97,11 @@ export class ProjectsClient extends BaseClient {
         body: JSON.stringify({ project }),
       },
     );
+    // Redmine answers a successful update with 204 No Content, so fetch the
+    // updated resource instead of reading it from the empty response
+    if (!response.project) {
+      return this.getProject(idOrIdentifier);
+    }
     return {
       project: RedmineProjectSchema.parse(response.project),
     };
