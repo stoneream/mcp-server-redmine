@@ -2,6 +2,7 @@ import {
   HandlerContext,
   ToolResponse,
   asNumber,
+  asProjectIdOrIdentifier,
   extractPaginationParams,
   ValidationError,
 } from "./types.js";
@@ -55,7 +56,7 @@ export function createIssuesHandlers(context: HandlerContext) {
         if ("sort" in argsObj) params.sort = String(argsObj.sort);
         if ("include" in argsObj) params.include = String(argsObj.include);
         if ("project_id" in argsObj)
-          params.project_id = asNumber(argsObj.project_id);
+          params.project_id = asProjectIdOrIdentifier(argsObj.project_id);
         if ("issue_id" in argsObj) params.issue_id = asNumber(argsObj.issue_id);
         if ("subproject_id" in argsObj)
           params.subproject_id = String(argsObj.subproject_id);

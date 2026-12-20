@@ -2,7 +2,7 @@ import {
   HandlerContext,
   ToolResponse,
   asNumber,
-  asNumberOrSpecial,
+  asProjectIdOrIdentifier,
   extractPaginationParams,
   ValidationError,
 } from "./types.js";
@@ -31,8 +31,7 @@ function extractTimeEntryParams(
   const params: Record<string, unknown> = {};
 
   if ("project_id" in args) {
-    const projectId = asNumberOrSpecial(args.project_id);
-    params.project_id = projectId;
+    params.project_id = asProjectIdOrIdentifier(args.project_id);
   }
 
   if (typeof args.spent_on === "string") {
@@ -113,7 +112,7 @@ export function createTimeEntriesHandlers(context: HandlerContext) {
       if (issue_id) {
         time_entry.issue_id = asNumber(issue_id);
       } else if (project_id) {
-        time_entry.project_id = asNumber(project_id);
+        time_entry.project_id = asProjectIdOrIdentifier(project_id);
       }
 
       if (spent_on) {
