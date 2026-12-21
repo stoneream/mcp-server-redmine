@@ -7,6 +7,7 @@ export {
   ISSUE_DELETE_TOOL,
   ISSUE_ADD_WATCHER_TOOL,
   ISSUE_REMOVE_WATCHER_TOOL,
+  ISSUE_STATUS_LIST_TOOL,
 } from "./issues.js";
 
 // Project-related tools
@@ -39,3 +40,11 @@ export {
   USER_UPDATE_TOOL,
   USER_DELETE_TOOL,
 } from "./users.js";
+
+// Project membership tools
+export {
+  MEMBERSHIP_LIST_TOOL,
+  MEMBERSHIP_CREATE_TOOL,
+  MEMBERSHIP_DELETE_TOOL,
+  ROLE_LIST_TOOL,
+} from "./memberships.js";

@@ -49,6 +49,7 @@ const baseQuerySchema = z.object({
     .optional(),
   assigned_to_id: z.union([z.number().int(), z.literal("me")]).optional(),
   parent_id: z.number().int().optional(), // Redmine 4.2.0以降 parent_issue_id
+  subject: z.string().optional(), // e.g., "~text" for subjects containing text
   created_on: z.string().optional(), // e.g., ">=2023-01-01", "<=2023-01-31", "><2023-01-01|2023-01-31"
   updated_on: z.string().optional(),
 });
@@ -121,6 +122,7 @@ export const RedmineIssueSchema = z.object({
     })
     .optional(),
   category: z.object({ id: z.number(), name: z.string() }).optional(), // Added for completeness, often present
+  fixed_version: z.object({ id: z.number(), name: z.string() }).optional(),
   subject: z.string(),
   description: z.string().optional().nullable(), // Can be null
   start_date: z.string().optional().nullable(), // YYYY-MM-DD or null
@@ -144,18 +146,39 @@ export const RedmineIssueSchema = z.object({
   updated_on: z.string(), // datetime
   closed_on: z.string().nullable().optional(), // datetime or null
   // Optional fields based on 'include' parameter
-  notes: z.string().optional(), // for journals
-  private_notes: z.boolean().optional(), // for journals if the user has permission
   is_private: z.boolean().optional(),
-  watcher_user_ids: z.array(z.number()).optional(),
   relations: z.array(RedmineRelationSchema).optional(),
+  watchers: z.array(z.object({ id: z.number(), name: z.string() })).optional(),
+  // Only the first level of subtasks is kept
+  children: z
+    .array(
+      z.object({
+        id: z.number(),
+        tracker: z.object({ id: z.number(), name: z.string() }).optional(),
+        subject: z.string(),
+      }),
+    )
+    .optional(),
+  attachments: z
+    .array(
+      z.object({
+        id: z.number(),
+        filename: z.string(),
+        filesize: z.number().optional(),
+        content_type: z.string().nullable().optional(),
+        description: z.string().nullable().optional(),
+        content_url: z.string().optional(),
+        author: z.object({ id: z.number(), name: z.string() }).optional(),
+        created_on: z.string().optional(),
+      }),
+    )
+    .optional(),
   parent: z
     .object({
       // parent issue id
       id: z.number(),
     })
     .optional(),
-  // children: z.array(RedmineIssueSchema).optional(), // Recursive, handle carefully or omit if not directly nesting
 
   // Added based on the reference document for list_project_statuses
   allowed_statuses: z.array(AllowedStatusSchema).optional(),

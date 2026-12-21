@@ -10,6 +10,7 @@ Supports stable resources from Redmine REST API:
 - Projects (1.0~)
 - Users (1.1~)
 - Time Entries (1.1~)
+- Memberships (1.4~)
 
 ### Tools
 
@@ -17,13 +18,17 @@ Supports stable resources from Redmine REST API:
 
 - Search Issues
   - Filter by project, status, assignee, etc.
-  - Keyword search
+  - Keyword search in subjects
   - Custom field support
+- Get Issue Details
+  - Include comments, watchers, relations, subtasks and attachments
 - Create/Update Issues
   - Set tracker, status, priority
   - Configure custom fields
   - Add comments
 - Delete Issues
+- Add/Remove Watchers
+- List Issue Statuses
 
 #### Projects
 
@@ -37,6 +42,13 @@ Supports stable resources from Redmine REST API:
   - Set member inheritance
 - Archive/Unarchive Projects
 - Delete Projects
+
+#### Memberships
+
+- List Project Members
+- Add Members (user or group, with roles)
+- Remove Members
+- List Roles
 
 #### Time Entries
 

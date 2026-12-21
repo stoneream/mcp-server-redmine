@@ -1,8 +1,8 @@
 export {
   formatIssue,
   formatIssues,
-  formatIssueResult,
   formatIssueDeleted,
+  formatIssueStatuses,
 } from "./issues.js";
 
 export {
@@ -27,3 +27,11 @@ export {
   formatUserResult,
   formatUserDeleted,
 } from "./users.js";
+
+export {
+  formatMembership,
+  formatMemberships,
+  formatMembershipCreated,
+  formatMembershipDeleted,
+  formatRoles,
+} from "./memberships.js";

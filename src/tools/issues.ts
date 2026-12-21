@@ -61,8 +61,9 @@ export const ISSUE_LIST_TOOL: Tool = {
       },
       status_id: {
         type: "string",
-        description: "Filter by open, closed, * for any, or specific status ID",
-        enum: ["open", "closed", "*"],
+        description:
+          "Filter by open, closed, * for any, or a status ID from list_issue_statuses",
+        pattern: "^(open|closed|\\*|[1-9][0-9]*)$",
       },
       assigned_to_id: {
         type: "string",
@@ -71,6 +72,11 @@ export const ISSUE_LIST_TOOL: Tool = {
       parent_id: {
         type: "number",
         description: "Filter by parent issue ID",
+      },
+      subject: {
+        type: "string",
+        description:
+          'Filter by words in the subject, case-insensitive. Words separated by spaces must all appear, in any order, so this is not a phrase search: for example, "video update" also finds "update the demo video". Without spaces, such as [shoku], it finds subjects that include the text',
       },
       // Date filters
       created_on: {
@@ -386,5 +392,18 @@ export const ISSUE_GET_TOOL: Tool = {
       },
     },
     required: ["id"],
+  },
+};
+
+// List issue statuses tool
+export const ISSUE_STATUS_LIST_TOOL: Tool = {
+  name: "list_issue_statuses",
+  description:
+    "List all issue statuses with their IDs and whether each one closes an issue. " +
+    "Use it to find the status_id for create_issue, update_issue or list_issues. " +
+    "Available since Redmine 1.3",
+  inputSchema: {
+    type: "object",
+    properties: {},
   },
 };

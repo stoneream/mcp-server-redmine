@@ -21,8 +21,6 @@ const validIncludeValues = [
   "issue_custom_fields",
 ] as const;
 
-// type ModuleName = (typeof validModuleNames)[number]; // Unused - commented out
-
 export const ProjectQuerySchema = z.object({
   offset: z.number().int().min(0).optional(),
   limit: z.number().int().min(1).max(100).optional(),
@@ -116,6 +114,3 @@ export const RedmineProjectSchema = z.object({
 
 // Export the query params type
 export type ProjectQueryParams = z.infer<typeof ProjectQuerySchema>;
-export type ModuleNames = z.infer<
-  typeof RedmineProjectSchema
->["enabled_module_names"];

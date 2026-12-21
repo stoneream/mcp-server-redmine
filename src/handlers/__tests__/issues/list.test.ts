@@ -163,6 +163,29 @@ describe("list_issues", () => {
       });
     });
 
+    it("filters by project key", async () => {
+      mockFetch.mockImplementationOnce(() =>
+        mockResponse(fixtures.issueListResponse),
+      );
+
+      const response = await handlers.list_issues({ project_id: "tech" });
+
+      expect(response.isError).toBe(false);
+      const [url] = mockFetch.mock.calls[0] as [string];
+      expect(parseUrl(url).params).toEqual({
+        ...DEFAULT_PAGINATION,
+        project_id: "tech",
+      });
+    });
+
+    it("rejects a project_id that is not an ID or key", async () => {
+      const response = await handlers.list_issues({ project_id: "a&b=c" });
+
+      expect(response.isError).toBe(true);
+      expect(response.content[0].text).toContain("Invalid project id");
+      expect(mockFetch).not.toHaveBeenCalled();
+    });
+
     it("handles invalid parameters correctly", async () => {
       // Arrange
       mockFetch.mockImplementationOnce(() =>

@@ -30,7 +30,7 @@ export interface RedmineTimeEntry {
 
 export interface RedmineTimeEntryCreate {
   issue_id?: number;
-  project_id?: number;
+  project_id?: number | string; // numeric ID or project key
   spent_on?: string;
   hours: number;
   activity_id: number;

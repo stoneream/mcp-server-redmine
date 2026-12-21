@@ -128,8 +128,30 @@ export function asNumberOrSpecial(
   return String(num);
 }
 
+/**
+ * Validate a required ID given as a positive integer
+ * @param value The value to validate
+ * @param name The argument name, used in the error message
+ * @returns The ID as a number
+ */
+export function asPositiveInteger(value: unknown, name: string): number {
+  // Strings must be plain decimal digits, so that "0x10" or "1e3" is refused
+  const num =
+    typeof value === "string" && /^[1-9][0-9]*$/.test(value)
+      ? Number(value)
+      : value;
+  if (typeof num !== "number" || !Number.isSafeInteger(num) || num <= 0) {
+    throw new ValidationError(
+      `${name} is required and must be a positive integer`,
+    );
+  }
+  return num;
+}
+
 // Characters Redmine allows in a project identifier, also matching numeric IDs
 const PROJECT_ID_OR_IDENTIFIER_PATTERN = /^[a-z0-9][a-z0-9_-]*$/;
+// Redmine's limit on the length of a project identifier
+const PROJECT_IDENTIFIER_MAX_LENGTH = 100;
 
 /**
  * Validate a project reference given as a numeric ID or an identifier (key)
@@ -138,11 +160,12 @@ const PROJECT_ID_OR_IDENTIFIER_PATTERN = /^[a-z0-9][a-z0-9_-]*$/;
  */
 export function asProjectIdOrIdentifier(value: unknown): string {
   if (typeof value === "number") {
-    if (Number.isInteger(value) && value > 0) {
+    if (Number.isSafeInteger(value) && value > 0) {
       return String(value);
     }
   } else if (
     typeof value === "string" &&
+    value.length <= PROJECT_IDENTIFIER_MAX_LENGTH &&
     PROJECT_ID_OR_IDENTIFIER_PATTERN.test(value)
   ) {
     return value;

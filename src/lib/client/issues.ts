@@ -6,6 +6,7 @@ import {
   IssueShowParams,
   RedmineIssueCreate,
   RedmineIssueUpdate,
+  RedmineIssueStatus,
 } from "../types/index.js";
 import {
   IssueQuerySchema,
@@ -169,5 +170,17 @@ export class IssuesClient extends BaseClient {
     await this.performRequest(`issues/${issueId}/watchers/${userId}.json`, {
       method: "DELETE",
     });
+  }
+
+  /**
+   * List all issue statuses
+   * Available since Redmine 1.3
+   *
+   * @returns Promise with the issue statuses
+   */
+  async getIssueStatuses(): Promise<{ issue_statuses: RedmineIssueStatus[] }> {
+    return await this.performRequest<{ issue_statuses: RedmineIssueStatus[] }>(
+      "issue_statuses.json",
+    );
   }
 }

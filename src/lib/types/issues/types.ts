@@ -1,19 +1,3 @@
-// // 外部参照用のinclude可能な値のリスト（GET /issues.json）
-// const LIST_ISSUE_INCLUDES = ['attachments', 'relations'] as const;
-// type ListIssueInclude = typeof LIST_ISSUE_INCLUDES[number]; // Unused
-
-// // 外部参照用のinclude可能な値のリスト（GET /issues/:id.json）
-// const SHOW_ISSUE_INCLUDES = [
-//   'children',
-//   'attachments',
-//   'relations',
-//   'changesets',
-//   'journals',
-//   'watchers',
-//   'allowed_statuses'
-// ] as const;
-// type ShowIssueInclude = typeof SHOW_ISSUE_INCLUDES[number]; // Unused
-
 // Query params
 export interface IssueListParams {
   offset?: number;
@@ -27,6 +11,7 @@ export interface IssueListParams {
   status_id?: "open" | "closed" | "*" | number;
   assigned_to_id?: number | "me";
   parent_id?: number;
+  subject?: string; // e.g. "~text" for subjects containing text
   created_on?: string;
   updated_on?: string;
   [key: `cf_${number}`]: string; // Custom fields e.g. cf_1, cf_2
@@ -95,16 +80,39 @@ export interface RedmineIssue {
   updated_on: string; // datetime
   closed_on?: string | null; // datetime or null
   // Included via 'include' parameter
-  notes?: string; // from journals
-  private_notes?: boolean; // from journals (if permission)
   is_private?: boolean;
-  watcher_user_ids?: number[];
   relations?: {
     id: number;
     issue_id: number; // ID of the source issue
     issue_to_id: number; // ID of the related issue
     relation_type: string; // e.g. "relates", "duplicates", "blocks"
     delay: number | null; // Delay in days for "precedes" and "follows" relations
+  }[];
+  watchers?: {
+    id: number;
+    name: string;
+  }[];
+  children?: {
+    // First level of subtasks only
+    id: number;
+    tracker?: {
+      id: number;
+      name: string;
+    };
+    subject: string;
+  }[];
+  attachments?: {
+    id: number;
+    filename: string;
+    filesize?: number;
+    content_type?: string | null;
+    description?: string | null;
+    content_url?: string;
+    author?: {
+      id: number;
+      name: string;
+    };
+    created_on?: string;
   }[];
   journals?: {
     id: number;
@@ -122,7 +130,6 @@ export interface RedmineIssue {
       new_value?: string | null;
     }[];
   }[];
-  // children?: RedmineIssue[]; // If 'children' is included. Be careful with recursion.
 
   // Added based on the reference document for list_project_statuses
   allowed_statuses?: {
@@ -157,4 +164,12 @@ export interface RedmineIssueCreate {
 export interface RedmineIssueUpdate extends Partial<RedmineIssueCreate> {
   notes?: string; // Add notes during update
   private_notes?: boolean; // Add private notes
+}
+
+// GET /issue_statuses.json
+export interface RedmineIssueStatus {
+  id: number;
+  name: string;
+  is_closed: boolean;
+  description?: string | null;
 }
